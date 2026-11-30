@@ -24,11 +24,138 @@
 
     <div id="main">
         <div class="header">
-            <h1>式の整形事例集</h1>
+            <h1>式の整形</h1>
         </div>
 
         <div class="content">
-            <p>準備中．</p>
+            <p>　Maximaで実際の数学の問題を解いている際に，人が直面するのは，式整形の困難さである．
+                Maximaはルールに則って，式を整形しているだけなのだが，所望の形の式になるように
+                人がMaximaに指示するのは，意外と難しい（本音は，非常に難しい）．
+                ここで紹介する資料は，Maximaを使う人への手助けだけでなく，自分のための式整形作業メモでもある．
+                本ページで紹介する資料は，基本的にpdfファイルである．
+            </p>
+
+            <h3>Maximaの公式サイト：<a href="https://maxima.sourceforge.io/docs/manual/Simplification.html#Simplification" target="_blank">「11. Simplification」</a></h3>
+            <ul>
+                <li>式の整形に関して，どんな関数があるのかを知るのには良いが，実用の面においては，このサイトの説明はあまり参考にならない．</li>
+            </ul>
+
+            <h3><a href="./Simp_Exp/Simp_Exp-Fourier_Exercise.pdf" target="_blank">フーリエ級数やフーリエ変換の問題を解く際に，直面した式整形事例集</a></h3>
+            <ul>
+                <li>2～11ページが数式の目次．目次を見て，所望のページに移動するのが良い．</li>
+                <li>substpart関数やpart関数における項の参照ルールが理解できるかも．</li>
+            </ul>
+
+            <h3>いろいろ</h3>
+            <ul>
+                <li><a href="./Simp_Exp/factorout_same_frac.pdf" target="_blank">共通の分数で括る</a></li>
+                <ul><li>複数の指数関数を含んでいる場合は，共通の分数で括るのは手間がかかる．</li></ul>
+
+                <li><a href="./Simp_Exp/exp(ax)_hyp_exp(ikx).pdf" target="_blank">複数の指数関数を含む式から共通項を括りだす．</a></li>
+                <ul>
+                    <li>指数関数と三角関数が混在している場合．</li>
+                    <li>指数関数から双曲線関数に変換したい場合．</li>
+                    <li>
+                        <math>
+                        <mrow>
+                        <mo stretchy='false'>(</mo><msup>
+                        <mi>e</mi>
+                        <mrow>
+                            <mi>i</mi><mi>k</mi><mi>x</mi></mrow>
+                        </msup>
+                        <mo>&#x2212;</mo><msup>
+                        <mi>e</mi>
+                        <mrow>
+                            <mo>&#x2212;</mo><mi>i</mi><mi>k</mi><mi>x</mi></mrow>
+                        </msup>
+                        <mo stretchy='false'>)</mo></mrow>
+                        </math>
+                        の形を崩さずに共通項を括りだす場合．
+                    </li>
+                </ul>
+                <li><a href="./Simp_Exp/(-eq)(eq)^n.pdf" target="_blank">式のべき乗をまとめる方法</a>：
+                    <math>
+                    <mrow>
+                    <msup>
+                    <mrow>
+                        <mo stretchy='false'>(</mo><mn>1</mn><mo>&#x2212;</mo><mi>x</mi><mo stretchy='false'>)</mo></mrow>
+                    <mi>n</mi>
+                    </msup>
+                    <mo stretchy='false'>(</mo><mi>x</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy='false'>)</mo></mrow>
+                    </math>
+                    や
+                    <math>
+                    <mrow>
+                    <mo stretchy='false'>(</mo><mi>x</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy='false'>)</mo><mtext>&#x2004;</mtext><msup>
+                    <mrow>
+                        <mo>&#x007B;</mo><mi>k</mi><mtext>&#x2009;</mtext><mo stretchy='false'>(</mo><mi>x</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy='false'>)</mo><mo>&#x007D;</mo></mrow>
+                    <mi>n</mi>
+                    </msup>
+                    </mrow>
+                    </math>
+                    など．
+                </li>
+            </ul>
+
+            <h3>Maximaの式整形コマンドの動作確認</h3>
+            <ul>
+                <li><a href="./Simp_Exp/collectterms.pdf" target="_blank">collectterms関数</a></li>
+                <ul><li>指定した項（記号）で括る．この関数を使う場面は，たくさんの異なる記号を含む式くらいだと思う．</li></ul>
+
+                <li><a href="./Simp_Exp/combine_xthru.pdf" target="_blank">combine関数とxthru関数</a></li>
+                <ul>
+                    <li>combine関数は，分母が同じもの同士をまとめる．</li>
+                    <li>xthru関数は，同じ分母でまとめる．</li>
+                </ul>
+
+                <li><a href="./Simp_Exp/distrib_multthru.pdf" target="_blank">distrib関数とmultthru関数</a></li>
+                <ul>
+                    <li>distrib関数は，分配法則を一度だけ適用する．</li>
+                    <li>multthru関数は，式を部分展開する．最も右側の項が展開される．</li>
+                </ul>
+
+                <li><a href="./Simp_Exp/expand.pdf" target="_blank">expand関数</a></li>
+                <ul><li>式を展開する．</li></ul>
+
+                <li><a href="./Simp_Exp/expandwrt.pdf" target="_blank">expandwrt関数</a></li>
+                <ul><li>指定された変数に対して式を展開する．</li></ul>
+
+                <li><a href="./Simp_Exp/factcomb.pdf" target="_blank">factcomb関数</a></li>
+                <ul><li>階乗をまとめる．</li></ul>
+
+                <li><a href="./Simp_Exp/factor.pdf" target="_blank">factor関数</a></li>
+                <ul><li>因数分解する．</li>
+                    <li>dontfactor, gcfac, expandwrt_factored なども紹介</li></ul>
+
+                <li><a href="./Simp_Exp/factorout.pdf" target="_blank">factorout関数</a></li>
+                <ul><li>式を，f(変数1, 変数2, ...) ☓ g の形式の項の和に書き換える．
+                        ここで, g は factorout の引数の各変数を含まない式の積で,f は因子分解された式になる．</li></ul>
+
+                <li><a href="./Simp_Exp/factorsum.pdf" target="_blank">factorsum関数</a></li>
+                <ul><li>グループ単位で因子分解を試みる．</li></ul>
+
+                <li><a href="./Simp_Exp/gcfac.pdf" target="_blank">gcfac関数</a></li>
+                <ul><li>科学技術の分野でよく見かけるような式になるように因数分解する．
+                    本サイト著者の感想として，この関数でいつも期待通りの結果が得られるとは限らないので，
+                    万能だとは思わないほうが良い．</li></ul>
+
+                <li><a href="./Simp_Exp/partfrac.pdf" target="_blank">partfrac関数</a></li>
+                <ul><li>式を変数に関する部分分数に展開する．</li></ul>
+
+                <li><a href="./Simp_Exp/radcan.pdf" target="_blank">radcan関数</a></li>
+                <ul><li>指数・対数・根号などの含まれる式を簡約化する．</li></ul>
+                
+                <li><a href="./Simp_Exp/rootscontract.pdf" target="_blank">rootscontract関数</a></li>
+                <ul><li>平方同士の積や平方の平方の式などを簡略化する．</li></ul>
+
+                <li><a href="./Simp_Exp/scsimp.pdf" target="_blank">scsimp関数</a></li>
+                <ul><li>複数の記号で構成される式において，記号群に対する恒等式により簡略化する．</li></ul>
+
+                <li><a href="./Simp_Exp/sqfr.pdf" target="_blank">sqfr関数</a></li>
+                <ul><li>無平方分解．factorとの違いを比較している．</li></ul>
+
+            </ul>
+
 
         </div>
     </div>

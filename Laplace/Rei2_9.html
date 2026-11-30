@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Rei2_9</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Rei2_9_htmlimg/Rei2_9.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Rei2_9_htmlimg/Rei2_9_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*nを整数として宣言*/</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*仮定*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>n</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*仮定*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>λ</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*仮定*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>s</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【非常に重要な点】</span><span class="code_comment"><br>
+</span><span class="code_comment">f(t-λ)のラプラス変換においては，0≦t≦λにおいて，f(t)=0としなければならないので，</span><span class="code_comment"><br>
+</span><span class="code_comment">f(t-λ)のラプラス変換を求める際は，f(t-λ)に </span><span class="code_comment"><br>
+</span><span class="code_comment">      単位ステップ関数 unit_step(t)  (t≦0で0, 0＜tで1)</span><span class="code_comment"><br>
+</span><span class="code_comment">を掛けなければならない．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*(1)における恒等式*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Identity1</span><span class="code_operator">:</span> <span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span> <span class="code_operator">−</span> <span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">unit_step</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_function">φ</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Identity1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
+<mo>-</mo><mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>unit_step</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
+<mo>-</mo><mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*恒等式のラプラス変換 */</span><span class="code_endofline"><br>
+</span><span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_variable">Identity1</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*laplace(f(t),t,s)に関して，上式を解く．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">LT_f</span><span class="code_operator">:</span> <span class="code_function">solve</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(LT_f)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</mfrac>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(1)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*Maximaでは，指数部が負の指数関数を分母に配置しない設計になっているので，</span><span class="code_comment"><br>
+</span><span class="code_comment">教科書の模範解答のように分母に{1-e^(-λs)}を配置することができないのであきらめる．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*(2)における恒等式*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Identity2</span><span class="code_operator">:</span> <span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span> <span class="code_operator">+</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">unit_step</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_function">φ</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Identity2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
+<mo>-</mo><mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>unit_step</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
+<mo>-</mo><mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*恒等式のラプラス変換 */</span><span class="code_endofline"><br>
+</span><span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_variable">Identity2</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*laplace(g(t),t,s)に関して，上式を解く．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">LT_g</span><span class="code_operator">:</span> <span class="code_function">solve</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(LT_g)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</mfrac>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(2)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*Maximaでは，指数部が負の指数関数を分母に配置しない設計になっているので，</span><span class="code_comment"><br>
+</span><span class="code_comment">教科書の模範解答のように分母に{1+e^(-λs)}を配置することができないのであきらめる．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*(3) h(t)=(f(t) + g(t))/2のラプラス変換．</span><span class="code_comment"><br>
+</span><span class="code_comment">f(t)とg(t)のラプラス変換の結果を足して2で割る．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">LT_h</span><span class="code_operator">:</span> <span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_function">h</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_operator">(</span><span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">LT_f</span><span class="code_endofline">,</span><span class="code_number">1</span><span class="code_endofline">,</span><span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">+</span> <span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">LT_g</span><span class="code_endofline">,</span><span class="code_number">1</span><span class="code_endofline">,</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(LT_h)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>h</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mrow><mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</mfrac>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">ratsimp</span><span class="code_operator">(</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">LT_h</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*有理式を簡略化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>φ</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</msup>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(3)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*Maximaでは，指数部が負の指数関数を分母に配置しない設計になっているので，</span><span class="code_comment"><br>
+</span><span class="code_comment">教科書の模範解答のように分母に{1-e^(-2λs)}を配置することができないのであきらめる．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Rei2_9_htmlimg/Rei2_9.wxmx">here</a>.</small>
+ </body>
+</html>

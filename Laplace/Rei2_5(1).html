@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Rei2_5(1)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Rei2_5(1)_htmlimg/Rei2_5(1).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Rei2_5(1)_htmlimg/Rei2_5(1)_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*nを整数として宣言*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>done</mi>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*記号の仮定*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>n</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">t</span><span class="code_operator">^</span><span class="code_variable">n</span><span class="code_endofline">;</span>  <span class="code_comment">/*関数f(t)の定義*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msup><mi>t</mi>
+<mi>n</mi>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*t^nのn階微分がn!と等しいという恒等式を作る．</span><span class="code_comment"><br>
+</span><span class="code_comment">(この恒等式は，Maximaでは誘導できないので)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">diffn_f</span><span class="code_operator">:</span> <span class="code_function">diff</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_variable">n</span><span class="code_operator">!</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(diffn_f)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mfrac><msup><mi>d</mi>
+<mi>n</mi>
+</msup>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mi>n</mi>
+</msup>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mi>n</mi>
+</msup>
+</mrow>
+</mrow>
+<mo>=</mo>
+<mi>n</mi>
+<mi>!</mi>
+</mrow>
+</math>
+</div>
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 2:
+<br>
+  <img src="Rei2_5(1)_htmlimg/Rei2_5(1)_5.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*関数f(t)のn階微分(f_diff_n)のラプラス変換*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">LT_diffn_f</span><span class="code_operator">:</span> <span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_variable">diffn_f</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(LT_diffn_f)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mfrac><msup><mi>d</mi>
+<mi>n</mi>
+</msup>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mi>n</mi>
+</msup>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mi>n</mi>
+</msup>
+</mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mrow><mi>n</mi>
+<mi>!</mi>
+</mrow>
+<mi>s</mi>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上記の微分法則(2)の右辺では</span><span class="code_comment"><br>
+</span><span class="code_comment">f(+0)=f'(+0)=f''(+0)=・・・=f^{n-2}(+0)=f^{n-1}(+0)=0 であるから*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">dif_law_rhs</span><span class="code_operator">:</span> <span class="code_variable">s</span><span class="code_operator">^</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(dif_law_rhs)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>s</mi>
+<mi>n</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>F</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*微分法則(2)より，LT_diffn_fの右辺とdif_law_rhsが等しくなるので，</span><span class="code_comment"><br>
+</span><span class="code_comment">その等式を作り，それをF(s)について解くと*/</span><span class="code_endofline"><br>
+</span><span class="code_function">solve</span><span class="code_operator">(</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">LT_diffn_f</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_variable">dif_law_rhs</span><span class="code_endofline">,</span> <span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mrow><mi>F</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mi>n</mi>
+<mi>!</mi>
+<mo>&#8290;</mo>
+<msup><mi>s</mi>
+<mrow><mo>-</mo><mi>n</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</msup>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(1)の答え-----*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Rei2_5(1)_htmlimg/Rei2_5(1).wxmx">here</a>.</small>
+ </body>
+</html>

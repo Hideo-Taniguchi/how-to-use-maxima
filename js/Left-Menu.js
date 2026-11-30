@@ -9,7 +9,7 @@ document.write('<li class="pure-menu-item"><a href="ODE.html" class="pure-menu-l
 document.write('<li class="pure-menu-item"><a href="Laplace.html" class="pure-menu-link">ラプラス変換</a></li>');
 document.write('<li class="pure-menu-item"><a href="Fourier.html" class="pure-menu-link">フーリエ解析</a></li>');
 document.write('<li class="pure-menu-item"><a href="PDE.html" class="pure-menu-link">偏微分方程式</a></li>');
-document.write('<li class="pure-menu-item"><a href="Simplify_Expression.html" class="pure-menu-link">式の整形事例集</a></li>');
+document.write('<li class="pure-menu-item"><a href="Simplify_Expression.html" class="pure-menu-link">式の整形</a></li>');
 document.write('</ul>');
 document.write('</div>');
 document.write('</div>');

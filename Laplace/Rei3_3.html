@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Rei3_3</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Rei3_3_htmlimg/Rei3_3.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Rei3_3_htmlimg/Rei3_3_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">+</span><span class="code_number">8</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">−</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">+</span><span class="code_number">3</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mn>3</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(1)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*(部分分数に展開しなくても解けた．)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 2:
+<br>
+  <img src="Rei3_3_htmlimg/Rei3_3_2.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_number">3</span><span class="code_operator">·</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">−</span><span class="code_number">5</span><span class="code_operator">·</span><span class="code_variable">s</span><span class="code_operator">+</span><span class="code_number">4</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">3</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mi>t</mi>
+<mo>+</mo>
+<mn>3</mn>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*因数分解する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mi>t</mi>
+<mo>+</mo>
+<mn>3</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(2)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*(部分分数に展開しなくても解けた．)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 3:
+<br>
+  <img src="Rei3_3_htmlimg/Rei3_3_5.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_number">3</span><span class="code_operator">·</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">−</span><span class="code_variable">s</span><span class="code_operator">−</span><span class="code_number">4</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">+</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span> <span class="code_operator">·</span> <span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">+</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mi>t</mi>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*因数分解する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mrow><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*単に，factorだと余計な項も括られるので，</span><span class="code_comment"><br>
+</span><span class="code_comment">%o4の第3項目と第4項目を抽出してfactorして置き換える．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">piece</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%o4</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_number">3</span><span class="code_endofline">,</span><span class="code_number">4</span><span class="code_operator">]</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(3)の答え-----*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*(部分分数に展開しなくても解けた．)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Rei3_3_htmlimg/Rei3_3.wxmx">here</a>.</small>
+ </body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Rei3_6</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Rei3_6_htmlimg/Rei3_6.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Rei3_6_htmlimg/Rei3_6_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【確認】 Maximaでは，1/√(s)のラプラス逆変換ができないのは有名な話らしい．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>ilt</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mfrac><mn>1</mn>
+<msqrt><mi>s</mi>
+</msqrt>
+</mfrac>
+<mi>,</mi>
+<mi>s</mi>
+<mi>,</mi>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上記の通り，ラプラス逆変換ができない．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*1/√(πt)をラプラス変換して，1/√(s)を出力することはできる．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mn>1</mn>
+<msqrt><mi>s</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*よって，1/√(πt)をg(t)と定義する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mfrac><mn>1</mn>
+<mrow><msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>t</mi>
+</msqrt>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*1/(s-1)のラプラス逆変換は，*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式をf(t)と定義する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 2:
+<br>
+  <img src="Rei3_6_htmlimg/Rei3_6_6.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*G(s), F(s)のラプラス逆変換の式g(t), f(t)は得られたので，上記の定理を用いると，</span><span class="code_comment"><br>
+</span><span class="code_comment">(integrate関数の前の「'」は，まだ積分を評価しない(積分計算をしない)と言う命令)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Int1</span><span class="code_operator">:</span> <span class="code_operator">'</span><span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">−</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">τ</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Int1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>t</mi>
+</munderover>
+<mfrac><msup><mi>%e</mi>
+<mrow><mi>t</mi>
+<mo>-</mo><mi>τ</mi>
+</mrow>
+</msup>
+<msqrt><mi>τ</mi>
+</msqrt>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow><msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*積分に関係しないe^tを積分の外に出す．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Int2</span><span class="code_operator">:</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_variable">t</span> <span class="code_operator">·</span> <span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_variable">piece</span><span class="code_operator">/</span><span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">Int1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Int2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>t</mi>
+</munderover>
+<mfrac><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mi>τ</mi>
+</mrow>
+</msup>
+<msqrt><mi>τ</mi>
+</msqrt>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*√(τ)=σとおいて，τからσへ置換積分する．(σの問い合わせは，pと回答する)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Int3</span><span class="code_operator">:</span> <span class="code_function">changevar</span><span class="code_operator">(</span><span class="code_variable">Int2</span><span class="code_endofline">,</span> <span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">−</span><span class="code_variable">σ</span><span class="code_endofline">,</span> <span class="code_variable">σ</span><span class="code_endofline">,</span> <span class="code_variable">τ</span><span class="code_operator">)</span> <span class="code_comment">/*積分の変数変換*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnalign="left">
+<mtr><mtd><mtext></mtext></mtd><mtd><mo>Is </mo>
+<mi>σ</mi>
+<mo> positive, negative or zero?</mo>
+</mtd></mtr>
+</mtable></math>
+</div>
+<div class="equation">
+  <span class="eqlabel">(Int3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<msqrt><mi>t</mi>
+</msqrt>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<msup><mi>σ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>σ</mi>
+</mrow>
+</mrow></mrow>
+<msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*「'」が付いている名詞型の式を評価する．</span><span class="code_comment"><br>
+</span><span class="code_comment">(【補足】 「'」の命令(積分計算を保留にしている命令)は，Int1からInt2, Int3へと継承されている．)*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">Int3</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*保留中の計算を評価する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>erf</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><msqrt><mi>t</mi>
+</msqrt>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上で，証明終わり*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Rei3_6_htmlimg/Rei3_6.wxmx">here</a>.</small>
+ </body>
+</html>

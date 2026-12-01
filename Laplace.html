@@ -119,11 +119,60 @@
                 </ul>
             </ul>
 
-
             <h3>ラプラス逆変換</h3>
+            <ul>
+                <li><a href="./Laplace/Rei3_1.html" target="_blank">例3.1（ラプラス逆変換 (1) ）</a></li>
+                <ul>
+                    <li>Maximaのラプラス逆変換の関数は，
+                        <font COLOR="#ff0000">ilt(</font>式, s, t<font COLOR="#ff0000">)</font> である．
+                        式は，ラプラス変換のパラメーターsの関数で，tは逆変換後の変数である．
+                        ilt関数で逆変換できない場合は，入力した式がそのまま出力される．</li>
+                    <li>区分的な関数(不連続関数)，周期関数，分母に次数3より大きい多項式がある関数などの
+                        ラプラス変換結果は，<font COLOR="#ff0000">ilt</font>関数ではラプラス逆変換ができないので，
+                        その場合は，<font COLOR="#ff0000">pwilt</font>関数を利用する．
+                    </li>
+                </ul>
+
+                <li><a href="./Laplace/Rei3_2.html" target="_blank">例3.2（ラプラス逆変換 (2) ）</a></li>
+
+                <li><a href="./Laplace/Rei3_3.html" target="_blank">例3.3（ラプラス逆変換 (3) ）</a></li>
+                <ul>
+                    <li>出典のテキストでは，部分分数に展開して問題を解いているが，Maximaでは，部分分数に展開せずに，
+                        ilt関数でそのままラプラス逆変換ができる(ので楽だ～)．</li>
+                </ul>
+
+                <li><a href="./Laplace/Rei3_4.html" target="_blank">例3.4（ラプラス逆変換 (4) ）</a></li>
+                <ul>
+                    <li>設問の指示に従って，合成法則(積のラプラス逆変換とたたみ込みの関係)を用いて問題を解いた．
+                        Maximaでは，そんなことをしなくても解けるのだが，．．．この例題は，例3.2(3)と同じ．</li>
+                </ul>
+
+                <li><a href="./Laplace/Rei3_5.html" target="_blank">例3.5（ラプラス逆変換 (5) ）</a></li>
+                <ul>
+                    <li>出典のテキストでは，合成法則(積のラプラス逆変換とたたみ込みの関係)を利用した解法になっているが，
+                        Maximaを使った作業ではそれは無駄なので，Maxima流で解く．そうすれば，あっという間に終わる(ので楽だ～)．</li>
+                </ul>
+
+                <li><a href="./Laplace/Rei3_6.html" target="_blank">例3.6（ラプラス逆変換 (6) ）</a></li>
+                <ul>
+                    <li>合成法則(積のラプラス逆変換とたたみ込みの関係)を利用した解法．</li>
+                    <li>Maximaでは，
+                        <math><mrow><mn>1</mn><mo>/</mo><msqrt><mi>s</mi></msqrt></mrow></math>
+                        のラプラス逆変換ができないのは有名らしい．</li>
+                    <li>Maximaで，積分計算を保留しながら，積分の式を変形していく方法を学ぶには良い例題かな．</li>
+                </ul>
+            </ul>
 
 
             <h3>ラプラス変換の応用（常微分方程式の初期値問題）</h3>
+            <ul>
+                <li>例4.1（1階微分方程式）：
+                    <a href="./Laplace/Rei4_1(1).html" target="_blank">(1)</a>,
+                    <a href="./Laplace/Rei4_1(2).html" target="_blank">(2)</a>
+                </li>
+
+            </ul>
+
 
             <h3>ラプラス変換の応用（常微分方程式の境界値問題）</h3>
 

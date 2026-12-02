@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Rei5_1(1)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Rei5_1(1)_htmlimg/Rei5_1(1).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Rei5_1(1)_htmlimg/Rei5_1(1)_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*ラプラス変換の微分法則は，s&gt;0が前提なので*/</span><span class="code_endofline"><br>
+</span><span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*仮定*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>s</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*関数x(t)のラプラス変換をX(s)と表す．(後で文字列を置き換えるため) */</span><span class="code_endofline"><br>
+</span><span class="code_variable">LT_x</span><span class="code_operator">:</span> <span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_function">X</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(LT_x)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*設問の微分方程式*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">DEq</span><span class="code_operator">:</span> <span class="code_function">diff</span><span class="code_operator">(</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">−</span> <span class="code_number">3</span><span class="code_operator">·</span><span class="code_function">diff</span><span class="code_operator">(</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span> <span class="code_operator">+</span> <span class="code_number">2</span><span class="code_operator">·</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_number">0</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(DEq)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mfrac><msup><mi>d</mi>
+<mn>2</mn>
+</msup>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</mrow>
+<mo>-</mo><mn>3</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mfrac><mi>d</mi>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*設問の微分方程式のラプラス変換*/</span><span class="code_endofline"><br>
+</span><span class="code_function">laplace</span><span class="code_operator">(</span><span class="code_variable">DEq</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><msub><mrow><mfrac><mi>d</mi>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</mrow>
+<mrow><mi>t</mi>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</msub>
+<mo>)</mo></mrow>
+<mo>-</mo><mn>3</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mn>0</mn>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<msup><mi>s</mi>
+<mn>2</mn>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>laplace</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>,</mi>
+<mi>t</mi>
+<mi>,</mi>
+<mi>s</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mn>0</mn>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*「laplace(x(t),t,s」を「X(s)」に置き換える．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">subst</span><span class="code_operator">(</span><span class="code_operator">[</span><span class="code_variable">LT_x</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><msub><mrow><mfrac><mi>d</mi>
+<mrow><mi>d</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</mfrac>
+<mrow><mo>&#8290;</mo>
+<mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</mrow>
+<mrow><mi>t</mi>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</msub>
+<mo>)</mo></mrow>
+<mo>-</mo><mn>3</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>s</mi>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mn>0</mn>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<msup><mi>s</mi>
+<mn>2</mn>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mn>0</mn>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式に初期条件x(0)=0, x'(0)=cを代入する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">subst</span><span class="code_operator">(</span><span class="code_operator">[</span><span class="code_function">at</span><span class="code_operator">(</span><span class="code_operator">'</span><span class="code_function">diff</span><span class="code_operator">(</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">=</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_variable">c</span><span class="code_endofline">,</span> <span class="code_function">x</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_number">0</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>s</mi>
+<mn>2</mn>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mn>3</mn>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mi>c</mi>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式をX(s)について解く．([1]を付けると，括弧書きならない．)*/</span><span class="code_endofline"><br>
+</span><span class="code_function">solve</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_function">X</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_operator">[</span><span class="code_number">1</span><span class="code_operator">]</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>X</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>s</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mi>c</mi>
+<mrow><msup><mi>s</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>3</mn>
+<mo>&#8290;</mo>
+<mi>s</mi>
+<mo>+</mo>
+<mn>2</mn>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式の右辺をラプラス逆変換する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">x</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mi>c</mi>
+<mo>-</mo><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mo>&#8290;</mo>
+<mi>c</mi>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式に対して，境界条件x(1)=1 を適用する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">subst</span><span class="code_operator">(</span><span class="code_operator">[</span><span class="code_variable">t</span><span class="code_operator">=</span><span class="code_number">1</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_operator">=</span><span class="code_number">1</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mn>2</mn>
+</msup>
+<mo>&#8290;</mo>
+<mi>c</mi>
+<mo>-</mo><mi>%e</mi>
+<mo>&#8290;</mo>
+<mi>c</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式をcに対して解く．([1]を付けると，括弧書きならない．)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Ans_c</span><span class="code_operator">:</span> <span class="code_function">solve</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_variable">c</span><span class="code_operator">)</span><span class="code_operator">[</span><span class="code_number">1</span><span class="code_operator">]</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Ans_c)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>c</mi>
+<mo>=</mo>
+<mfrac><mn>1</mn>
+<mrow><msup><mi>%e</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mi>%e</mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o8に，上式の関係を適用する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">subst</span><span class="code_operator">(</span><span class="code_operator">[</span><span class="code_variable">Ans_c</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_variable">%o8</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o11)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mrow><msup><mi>%e</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mi>%e</mi>
+</mrow>
+</mfrac>
+<mo>-</mo><mfrac><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+<mrow><msup><mi>%e</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mi>%e</mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">xthru</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*同じ分母でまとめる*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>x</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>=</mo>
+<mfrac><mrow><msup><mi>%e</mi>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>-</mo><msup><mi>%e</mi>
+<mi>t</mi>
+</msup>
+</mrow>
+<mrow><msup><mi>%e</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mi>%e</mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-----上式が設問(1)の答え-----*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Rei5_1(1)_htmlimg/Rei5_1(1).wxmx">here</a>.</small>
+ </body>
+</html>

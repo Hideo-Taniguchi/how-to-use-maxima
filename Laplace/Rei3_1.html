@@ -31,11 +31,29 @@
 (%i1)	
   </span></td>
   <td><span class="input">
+<span class="code_comment">/*記号の並びのために，あえて宣言する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_endofline">,</span> <span class="code_variable">constant</span><span class="code_operator">)</span><span class="code_endofline">;</span>   <span class="code_comment">/*λを定数として宣言*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>done</mi>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
 <span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_operator">·</span><span class="code_variable">s</span><span class="code_operator">+</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o1)</span>
+  <span class="eqlabel">(%o2)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><msup><mi>%e</mi>
 <mrow><mo>-</mo>
 <mrow><mo>(</mo><mfrac bevelled="true"><mi>t</mi>
@@ -69,50 +87,7 @@
 <div class="image">
 図 2:
 <br>
-  <img src="Rei3_1_htmlimg/Rei3_1_2.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
-</div>
-
-
-<!-- Code cell -->
-
-
-<table><tr><td>
-  <span class="prompt">
-(%i2)	
-  </span></td>
-  <td><span class="input">
-<span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
-</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
-</tr></table>
-<div class="equation">
-  <span class="eqlabel">(%o2)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><msup><mi>%e</mi>
-<mrow><mi>t</mi>
-<mo>&#8290;</mo>
-<mi>λ</mi>
-</mrow>
-</msup>
-<mrow><mn>2</mn>
-<mo>&#8290;</mo>
-<mi>λ</mi>
-</mrow>
-</mfrac>
-<mo>-</mo><mfrac><msup><mi>%e</mi>
-<mrow><mo>-</mo>
-<mrow><mo>(</mo><mrow><mi>t</mi>
-<mo>&#8290;</mo>
-<mi>λ</mi>
-</mrow>
-<mo>)</mo></mrow>
-</mrow>
-</msup>
-<mrow><mn>2</mn>
-<mo>&#8290;</mo>
-<mi>λ</mi>
-</mrow>
-</mfrac>
-</mrow>
-</math>
+  <img src="Rei3_1_htmlimg/Rei3_1_3.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
 </div>
 
 
@@ -124,31 +99,37 @@
 (%i3)	
   </span></td>
   <td><span class="input">
-<span class="code_function">xthru</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*同じ分母でまとめる*/</span>  </span></td>
+<span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(%o3)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
-<mrow><mi>t</mi>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><msup><mi>%e</mi>
+<mrow><mi>λ</mi>
 <mo>&#8290;</mo>
-<mi>λ</mi>
+<mi>t</mi>
 </mrow>
 </msup>
-<mo>-</mo><msup><mi>%e</mi>
-<mrow><mo>-</mo>
-<mrow><mo>(</mo><mrow><mi>t</mi>
-<mo>&#8290;</mo>
-<mi>λ</mi>
-</mrow>
-<mo>)</mo></mrow>
-</mrow>
-</msup>
-</mrow>
 <mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>λ</mi>
 </mrow>
 </mfrac>
+<mo>-</mo><mfrac><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>λ</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</mfrac>
+</mrow>
 </math>
 </div>
 
@@ -161,21 +142,58 @@
 (%i4)	
   </span></td>
   <td><span class="input">
+<span class="code_function">xthru</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*同じ分母でまとめる*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>λ</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+</msup>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>λ</mi>
+<mo>&#8290;</mo>
+<mi>t</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</mrow>
+<mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>λ</mi>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
 <span class="code_variable">term_sinh</span><span class="code_operator">:</span> <span class="code_function">exponentialize</span><span class="code_operator">(</span><span class="code_function">sinh</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_operator">·</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*sinh関数を指数関数に展開*/</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(term_sinh)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
-<mrow><mi>t</mi>
+<mrow><mi>λ</mi>
 <mo>&#8290;</mo>
-<mi>λ</mi>
+<mi>t</mi>
 </mrow>
 </msup>
 <mo>-</mo><msup><mi>%e</mi>
 <mrow><mo>-</mo>
-<mrow><mo>(</mo><mrow><mi>t</mi>
+<mrow><mo>(</mo><mrow><mi>λ</mi>
 <mo>&#8290;</mo>
-<mi>λ</mi>
+<mi>t</mi>
 </mrow>
 <mo>)</mo></mrow>
 </mrow>
@@ -192,18 +210,18 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i5)	
+(%i6)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*出力%o3の中にあるterm_sinhに一致するものをsinh(λt)に置き換える．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ratsubst</span><span class="code_operator">(</span><span class="code_function">sinh</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_operator">·</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">term_sinh</span><span class="code_endofline">,</span> <span class="code_variable">%o3</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o5)</span>
+  <span class="eqlabel">(%o6)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi>sinh</mi>
-<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>λ</mi>
 <mo>&#8290;</mo>
-<mi>λ</mi>
+<mi>t</mi>
 </mrow>
 <mo>)</mo></mrow>
 </mrow>
@@ -232,7 +250,7 @@
 <div class="image">
 図 3:
 <br>
-  <img src="Rei3_1_htmlimg/Rei3_1_7.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+  <img src="Rei3_1_htmlimg/Rei3_1_8.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
 </div>
 
 
@@ -241,18 +259,18 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i6)	
+(%i7)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_operator">(</span><span class="code_variable">s</span><span class="code_operator">−</span><span class="code_variable">λ</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o6)</span>
+  <span class="eqlabel">(%o7)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
-<mrow><mi>t</mi>
+<mrow><mi>λ</mi>
 <mo>&#8290;</mo>
-<mi>λ</mi>
+<mi>t</mi>
 </mrow>
 </msup>
 <mo>&#8290;</mo>
@@ -281,7 +299,7 @@
 <div class="image">
 図 4:
 <br>
-  <img src="Rei3_1_htmlimg/Rei3_1_9.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+  <img src="Rei3_1_htmlimg/Rei3_1_10.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
 </div>
 
 
@@ -290,14 +308,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i7)	
+(%i8)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ilt</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">3</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o7)</span>
+  <span class="eqlabel">(%o8)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>ilt</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mfrac><msup><mi>%e</mi>
 <mrow><mo>-</mo>
@@ -340,14 +358,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i8)	
+(%i9)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス逆変換*/</span><span class="code_endofline"><br>
 </span><span class="code_function">pwilt</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">s</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">s</span><span class="code_operator">^</span><span class="code_number">3</span><span class="code_endofline">,</span> <span class="code_variable">s</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o8)</span>
+  <span class="eqlabel">(%o9)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><mi>hstep</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>t</mi>
 <mo>-</mo><mn>1</mn>

@@ -41,14 +41,12 @@
 (%i1)	
   </span></td>
   <td><span class="input">
-<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_endofline">&gt;</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*定数の仮定*/</span>  </span></td>
+<span class="code_comment">/*記号の並びのために，あえて宣言する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_endofline">,</span> <span class="code_variable">constant</span><span class="code_operator">)</span><span class="code_endofline">;</span>   <span class="code_comment">/*λを定数として宣言*/</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(%o1)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>λ</mi>
-<mo>&gt;</mo><mo>-</mo><mn>1</mn>
-</mrow>
-<mo>]</mo></mrow>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>done</mi>
 </math>
 </div>
 
@@ -61,10 +59,31 @@
 (%i2)	
   </span></td>
   <td><span class="input">
-<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">t</span><span class="code_operator">^</span><span class="code_variable">λ</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">λ</span><span class="code_endofline">&gt;</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*定数の仮定*/</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mo>-</mo><mi>λ</mi>
+<mo>-</mo><mn>1</mn>
+<mo>&lt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">t</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">t</span><span class="code_operator">^</span><span class="code_variable">λ</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mi>t</mi>
 <mo>)</mo></mrow>
@@ -83,13 +102,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i3)	
+(%i4)	
   </span></td>
   <td><span class="input">
 <span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">T</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o3)</span>
+  <span class="eqlabel">(%o4)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>T</mi>
 <mo>&gt;</mo><mn>0</mn>
 </mrow>
@@ -103,7 +122,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i4)	
+(%i5)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス変換の定義式における被積分関数*/</span><span class="code_endofline"><br>
@@ -148,7 +167,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i5)	
+(%i6)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*s=0の場合のラプラス変換の定義式における被積分関数*/</span><span class="code_endofline"><br>
@@ -168,14 +187,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i6)	
+(%i7)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*上式のtによる積分は，*/</span><span class="code_endofline"><br>
 </span><span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_variable">f_est_s0</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o6)</span>
+  <span class="eqlabel">(%o7)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><msup><mi>t</mi>
 <mrow><mi>λ</mi>
 <mo>+</mo>
@@ -211,7 +230,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i7)	
+(%i8)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス変換の定義式．s&gt;0，λは実数とする．*/</span><span class="code_endofline"><br>
@@ -233,19 +252,19 @@
 </div>
 <div class="equation">
   <span class="eqlabel">(LT)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>s</mi>
-<mrow><mo>-</mo><mi>λ</mi>
-<mo>-</mo><mn>1</mn>
-</mrow>
-</msup>
-<mo>&#8290;</mo>
-<mrow><mi>γ</mi>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>γ</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>λ</mi>
 <mo>+</mo>
 <mn>1</mn>
 </mrow>
 <mo>)</mo></mrow>
 </mrow>
+<mo>&#8290;</mo>
+<msup><mi>s</mi>
+<mrow><mo>-</mo><mi>λ</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</msup>
 </mrow>
 </math>
 </div>
@@ -256,7 +275,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i8)	
+(%i9)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ラプラス変換の定義式．s&gt;0，λは整数とする．*/</span><span class="code_endofline"><br>
@@ -278,19 +297,19 @@
 </div>
 <div class="equation">
   <span class="eqlabel">(LT2)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>s</mi>
-<mrow><mo>-</mo><mi>λ</mi>
-<mo>-</mo><mn>1</mn>
-</mrow>
-</msup>
-<mo>&#8290;</mo>
-<mrow><mi>γ</mi>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>γ</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>λ</mi>
 <mo>+</mo>
 <mn>1</mn>
 </mrow>
 <mo>)</mo></mrow>
 </mrow>
+<mo>&#8290;</mo>
+<msup><mi>s</mi>
+<mrow><mo>-</mo><mi>λ</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</msup>
 </mrow>
 </math>
 </div>

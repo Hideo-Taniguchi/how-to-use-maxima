@@ -193,15 +193,146 @@
                     <a href="./Laplace/Rei5_1(1).html" target="_blank">(1)</a>,
                     <a href="./Laplace/Rei5_1(2).html" target="_blank">(2)</a>
                 </li>
-
+                <li><a href="./Laplace/Rei5_2.html" target="_blank">例5.2</a>：
+                    <math>
+                    <mrow>
+                    <msup>
+                    <mi>x</mi>
+                    <mo>&#x2033;</mo>
+                    </msup>
+                    <mo>+</mo><msup>
+                    <mi>&#x03BB;</mi>
+                    <mn>2</mn>
+                    </msup>
+                    <mi>x</mi><mo>=</mo><mn>0</mn><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mo stretchy='false'>(</mo><mn>0</mn><mo>&#x2264;</mo><mi>t</mi><mo>&#x2264;</mo><mi>L</mi><mo stretchy='false'>)</mo><mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mi>x</mi><mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><mi>a</mi><mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mi>x</mi><mo stretchy='false'>(</mo><mi>L</mi><mo stretchy='false'>)</mo><mo>=</mo><mi>b</mi></mrow>
+                    </math>
+                </li>
+                <li><a href="./Laplace/Rei5_3.html" target="_blank">例5.3</a>：
+                    <math>
+                    <mrow>
+                    <msup>
+                    <mi>x</mi>
+                    <mo>&#x2033;</mo>
+                    </msup>
+                    <mo>+</mo><msup>
+                    <mi>&#x03BB;</mi>
+                    <mn>2</mn>
+                    </msup>
+                    <mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mo stretchy='false'>(</mo><mn>0</mn><mo>&#x2264;</mo><mi>t</mi><mo>&#x2264;</mo><mi>L</mi><mo stretchy='false'>)</mo><mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mi>x</mi><mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><mi>x</mi><mo stretchy='false'>(</mo><mi>L</mi><mo stretchy='false'>)</mo><mo>=</mo><mn>0</mn></mrow>
+                    </math>
+                </li>
 
             </ul>
 
             <h3>ラプラス変換の応用（物理系への応用）</h3>
+            <ul>
+                <li>
+                    <math><mrow>
+                    <mi>a</mi><msup>
+                    <mi>x</mi>
+                    <mo>&#x2033;</mo>
+                    </msup>
+                    <mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mo>+</mo><mi>b</mi><msup>
+                    <mi>x</mi>
+                    <mo>&#x2032;</mo>
+                    </msup>
+                    <mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mo>+</mo><mi>c</mi><mi>x</mi><mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mo>=</mo><mi>f</mi><mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mi>x</mi><mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><msub>
+                    <mi>c</mi>
+                    <mn>0</mn>
+                    </msub>
+                    <mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><msup>
+                    <mi>x</mi>
+                    <mo>&#x2032;</mo>
+                    </msup>
+                    <mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><msub>
+                    <mi>c</mi>
+                    <mn>1</mn>
+                    </msub></mrow></math>
+
+                    <ul>
+                        <li><a href="./Laplace/Sec6_case1.html" target="_blank">特性方程式が異なる２つの実数解λ，μを持つ場合</a></li>
+                        <li><a href="./Laplace/Sec6_case2.html" target="_blank">特性方程式が２重解λを持つ場合</a></li>
+                        <li><a href="./Laplace/Sec6_case3.html" target="_blank">特性方程式が２つの虚数解λ，μを持つ場合</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <math>
+                    <mrow>
+                    <mfrac>
+                    <mrow>
+                        <msup>
+                        <mi>d</mi>
+                        <mn>2</mn>
+                        </msup>
+                        <mi>x</mi></mrow>
+                    <mrow>
+                        <mi>d</mi><msup>
+                        <mi>t</mi>
+                        <mn>2</mn>
+                        </msup>
+                        </mrow>
+                    </mfrac>
+                    <mo>+</mo><mn>2</mn><mi>b</mi><mfrac>
+                    <mrow>
+                        <mi>d</mi><mi>x</mi></mrow>
+                    <mrow>
+                        <mi>d</mi><mi>t</mi></mrow>
+                    </mfrac>
+                    <mo>+</mo><msup>
+                    <mi>c</mi>
+                    <mn>2</mn>
+                    </msup>
+                    <mi>x</mi><mo>=</mo><mfrac>
+                    <mn>1</mn>
+                    <mi>m</mi>
+                    </mfrac>
+                    <mi>f</mi><mo stretchy='false'>(</mo><mi>t</mi><mo stretchy='false'>)</mo><mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><mi>x</mi><mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><msub>
+                    <mi>c</mi>
+                    <mn>0</mn>
+                    </msub>
+                    <mo>,</mo><mtext>&#x2004;</mtext><mtext>&#x2004;</mtext><msup>
+                    <mi>x</mi>
+                    <mo>&#x2032;</mo>
+                    </msup>
+                    <mo stretchy='false'>(</mo><mn>0</mn><mo stretchy='false'>)</mo><mo>=</mo><msub>
+                    <mi>c</mi>
+                    <mn>1</mn>
+                    </msub>
+                    </mrow>
+                    </math>
+                </li>
+                <ul>
+                    <li><a href="./Laplace/Motion_of_a_point_mass-case1.html" target="_blank">b &gt; c の場合</a></li>
+                    <li><a href="./Laplace/Motion_of_a_point_mass-case2.html" target="_blank">b &equals; c の場合</a></li>
+                    <li><a href="./Laplace/Motion_of_a_point_mass-case3.html" target="_blank">b &lt; c の場合</a></li>
+                </ul>
+            </ul>
 
             <h3>ラプラス変換の応用（電気回路系）</h3>
+            <ul>
+                <li>例7.1（RL回路）</li>
+                <ul>
+                    <li><a href="./Laplace/Rei7_1(1).html" target="_blank">(1) 単位インパルスの起電力</a></li>
+                    <li><a href="./Laplace/Rei7_1(2).html" target="_blank">(2) 交流起電力</a></li>
+                </ul>
+
+                <li>例7.2（RL回路）</li>
+                <ul>
+                    <li><a href="./Laplace/Rei7_2(1).html" target="_blank">(1) 単位電圧の起電力</a></li>
+                    <li><a href="./Laplace/Rei7_2(2).html" target="_blank">(2) 0 &lt; t &lt; λ の間だけ一定の起電力，それ以外は起電力ゼロ</a></li>
+                </ul>
+            </ul>
 
             <h3>ラプラス変換の応用（積分方程式などの解法）</h3>
+            <ul>
+                <li><a href="./Laplace/Rei8_1.html" target="_blank">例8.1（第1種ボルテラ型積分方程式）</a></li>
+                <li><a href="./Laplace/Rei8_2.html" target="_blank">例8.2（第1種ボルテラ型積分方程式）(等時曲線)</a></li>
+                <li><a href="./Laplace/Rei8_3.html" target="_blank">例8.3（第2種ボルテラ型積分方程式）</a></li>
+                <li><a href="./Laplace/Rei8_4.html" target="_blank">例8.4（微分積分方程式）</a></li>
+            </ul>
 
         </div>
     </div>

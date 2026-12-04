@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Ex13_1</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Ex13_1_htmlimg/Ex13_1.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Ex13_1_htmlimg/Ex13_1_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">x</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mi>x</mi>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*nを整数として定義*/</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【はじめに】</span><span class="code_comment"><br>
+</span><span class="code_comment">関数f(x)は，奇関数なので，フーリエ余弦係数a(n)(n≧0)はゼロになる．</span><span class="code_comment"><br>
+</span><span class="code_comment">よって，フーリエ正弦係数b(n)のみを求める．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*周期2π，積分区間[0, π]のフーリエ正弦係数b(n)の定義式*/</span><span class="code_endofline"><br>
+</span><span class="code_function">b</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_number">2</span> <span class="code_operator">/</span><span class="code_variable">%pi</span> <span class="code_operator">·</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span>  <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">%pi</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>b</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>n</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mfrac><mn>2</mn>
+<mi>π</mi>
+</mfrac>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>π</mi>
+</munderover>
+<mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>n</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><mi>d</mi>
+<mi>x</mi>
+</mrow>
+</mrow></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">b</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*次に，b(n)の計算実行*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+</mrow>
+<mi>n</mi>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*後でこの結果を使いたいので，上記の計算結果をnの関数として定義する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">b_n</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>b</mi>
+<mi>n</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>n</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+</mrow>
+<mi>n</mi>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 2:
+<br>
+  <img src="Ex13_1_htmlimg/Ex13_1_5.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*f(x)=x の積分は，x^2/2．</span><span class="code_comment"><br>
+</span><span class="code_comment">一方，設問は，「g(x)=x^2のフーリエ級数を求めよ．」なので，</span><span class="code_comment"><br>
+</span><span class="code_comment">f(x)のフーリエ級数を項別積分した式を「２倍」する．</span><span class="code_comment"><br>
+</span><span class="code_comment">     (フーリエ級数の項別積分は，「Term-by-Term Integration of Fourier series」という．)</span><span class="code_comment"><br>
+</span><span class="code_comment">上の定理を参考にして，*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">TbyT_Int_FS_x_2</span><span class="code_operator">:</span> <span class="code_function">expand</span><span class="code_operator">(</span> <span class="code_number">2</span><span class="code_operator">·</span><span class="code_operator">(</span>   <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">b_n</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline"><br>
+</span>                                                 <span class="code_operator">−</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">b_n</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span> <span class="code_operator">)</span> <span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(TbyT_Int_FS_x_2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>n</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow><mo>)</mo></mrow>
+<mo>-</mo><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式が，g(x) のフーリエ級数なのだが，Maximaでも第2項目の定数項が</span><span class="code_comment"><br>
+</span><span class="code_comment">総和の式のままである．そのため，関数 g(x) のフーリエ級数の定数項 a_0/2</span><span class="code_comment"><br>
+</span><span class="code_comment">に相当するものを計算する．それが，第2項目の定数項と等しいので．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">x</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>g</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msup><mi>x</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*関数g(x)のフーリエ級数の定数項 (a_0/2に相当するもの)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">ConstTerm_FS_g</span><span class="code_operator">:</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">%pi</span><span class="code_endofline">,</span> <span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">/</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(ConstTerm_FS_g)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>3</mn>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*よって，TbyT_Int_FS_x_2 の第2項目の定数項の値が上記の通り求まったので，</span><span class="code_comment"><br>
+</span><span class="code_comment">TbyT_Int_FS_x_2 の第2項目の定数項をこの式で置き換える．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+ <span class="code_comment">/*念のため項の位置番号の確認作業*/</span><span class="code_endofline"><br>
+</span><span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">TbyT_Int_FS_x_2</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow></mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*この TbyT_Int_FS_x2 の第2項目の定数項を，ConstTerm_FS_g で置き換える．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_variable">ConstTerm_FS_g</span><span class="code_endofline">,</span> <span class="code_variable">TbyT_Int_FS_x_2</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*項の置換*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>n</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow><mo>)</mo></mrow>
+<mo>+</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>3</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上の式が，関数g(x)のフーリエ級数の【答え】である．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*「出典のテキストp82の下から7行目の式」のように表したいのであれば，下記のようにすれば良い．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">FS_g</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*上式をFS_g(x)と定義しておく．*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o11)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>FS</mi>
+<mi>g</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>n</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow><mo>)</mo></mrow>
+<mo>+</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>3</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">Coef</span><span class="code_operator">:</span> <span class="code_operator">−</span><span class="code_number">4</span>  <span class="code_comment">/*くくりたい係数*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Coef)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mn>4</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i13)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">g</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_variable">ConstTerm_FS_g</span> <span class="code_operator">+</span> <span class="code_function">trunc</span><span class="code_operator">(</span> <span class="code_function">expand</span><span class="code_operator">(</span> <span class="code_number">2</span><span class="code_operator">·</span><span class="code_operator">(</span>  <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_function">b_n</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span> <span class="code_operator">)</span><span class="code_endofline"><br>
+</span>                                                         <span class="code_operator">/</span><span class="code_variable">Coef</span> <span class="code_endofline"><br>
+</span>                                             <span class="code_operator">)</span> <span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_variable">Coef</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o13)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi>
+<mn>2</mn>
+</msup>
+<mo>=</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>3</mn>
+</mfrac>
+<mo>-</mo><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>4</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>3</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>9</mn>
+</mfrac>
+<mo>+</mo>
+<mi>...</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－－－－－－－－－</span><span class="code_comment"><br>
+</span><span class="code_comment">次に，「出典のテキストp82の下から5行目の式」を導出してみよう～．</span><span class="code_comment"><br>
+</span><span class="code_comment">－－－－－－－－－－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i14)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*関数g(x)とそのフーリエ級数FS_g(x)に対して，x=0とする．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">g</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span> <span class="code_operator">=</span> <span class="code_function">FS_g</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o14)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn>
+<mo>=</mo>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow><mo>)</mo></mrow>
+<mo>+</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>3</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i15)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式の右辺第1項目を左辺に移項して，両辺を4で割る．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">part</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">4</span> <span class="code_operator">=</span> <span class="code_function">part</span><span class="code_operator">(</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">4</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o15)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><munderover><mo>∑</mo><mrow><mi>n</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mi>inf</mi>
+</munderover><mfrac><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mi>n</mi>
+</msup>
+<msup><mi>n</mi>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow><mo>=</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>12</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i16)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*証明する等式の数値を計算せずにそのまま表示させるための設定．</span><span class="code_comment"><br>
+</span><span class="code_comment">(【注意点】simpがfalseの状態だと，あらゆる計算ができなくなる．</span><span class="code_comment"><br>
+</span><span class="code_comment">    計算を再開したい場合は，「simp:true;」を実行すること．)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">simp</span><span class="code_operator">:</span><span class="code_function">false</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(simp)</span>
+  <span class="outputtext">false</span>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i17)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o15の左辺の総和の一般項の値をリストにする．</span><span class="code_comment"><br>
+</span><span class="code_comment">ただし，-(-1)^n は含めない．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">terms</span><span class="code_operator">:</span> <span class="code_function">makelist</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_variable">n</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_number">1</span><span class="code_endofline">,</span><span class="code_number">2</span><span class="code_endofline">,</span><span class="code_number">3</span><span class="code_endofline">,</span><span class="code_number">4</span><span class="code_operator">]</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(terms)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mfrac><mn>1</mn>
+<msup><mn>1</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mi>,</mi>
+<mfrac><mn>1</mn>
+<msup><mn>2</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mi>,</mi>
+<mfrac><mn>1</mn>
+<msup><mn>3</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mi>,</mi>
+<mfrac><mn>1</mn>
+<msup><mn>4</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i18)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-(-1)^nの考慮して，偶数番目の項の前を－にする．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">terms</span><span class="code_operator">[</span><span class="code_number">1</span><span class="code_operator">]</span> <span class="code_operator">−</span> <span class="code_variable">terms</span><span class="code_operator">[</span><span class="code_number">2</span><span class="code_operator">]</span> <span class="code_operator">+</span> <span class="code_variable">terms</span><span class="code_operator">[</span><span class="code_number">3</span><span class="code_operator">]</span> <span class="code_operator">−</span> <span class="code_variable">terms</span><span class="code_operator">[</span><span class="code_number">4</span><span class="code_operator">]</span> <span class="code_operator">+</span> <span class="code_string">&quot;・・・&quot;</span> <span class="code_operator">=</span> <span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%o15</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o18)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mn>1</mn>
+<msup><mn>1</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mo>-</mo><mfrac><mn>1</mn>
+<msup><mn>2</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mo>+</mo>
+<mfrac><mn>1</mn>
+<msup><mn>3</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mo>-</mo><mfrac><mn>1</mn>
+<msup><mn>4</mn>
+<mn>2</mn>
+</msup>
+</mfrac>
+<mo>+</mo>
+<mo>・・・</mo>
+<mo>=</mo>
+<mfrac><msup><mi>π</mi>
+<mn>2</mn>
+</msup>
+<mn>12</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i19)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">simp</span><span class="code_operator">:</span><span class="code_function">true</span><span class="code_endofline">;</span> <span class="code_comment">/*念のため*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(simp)</span>
+  <span class="outputtext">true</span>
+</div>
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Ex13_1_htmlimg/Ex13_1.wxmx">here</a>.</small>
+ </body>
+</html>

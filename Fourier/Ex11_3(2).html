@@ -31,7 +31,7 @@
 (%i1)	
   </span></td>
   <td><span class="input">
-<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">3</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義 (%eは，自然対数の底)*/</span>  </span></td>
+<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">3</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義*/</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(%o1)</span>
@@ -59,7 +59,7 @@
 (%i2)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*出典のテキストp74のように，オイラーの公式を使用して表現する*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*まず，オイラーの公式を使用して表現する*/</span><span class="code_endofline"><br>
 </span><span class="code_function">exponentialize</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*指数関数形式に変換する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
@@ -259,9 +259,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式が，出典のテキストp74の9行目の式に相当するもの．</span><span class="code_comment"><br>
-</span><span class="code_comment">  (出典のテキストでは分母にiを置いているが，上記の式は，分子にiを</span><span class="code_comment"><br>
-</span><span class="code_comment">   置いているのが，違う点である．)*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*上記の式が，模範解答の第1式．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -275,7 +273,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*計算結果 %o3 を「(実数)+(純虚数)」の形に変えれば，</span><span class="code_comment"><br>
-</span><span class="code_comment">  次のように，出典のテキストp74の11行目の式が得られる．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment"> 次のように，模範解答の第2式が得られる．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">rectform</span><span class="code_operator">(</span><span class="code_variable">%o3</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*(実数)+(純虚数)の形にまとめる*/</span>  </span></td>
 </tr></table>
 <div class="equation">
@@ -303,6 +301,16 @@
 </div>
 
 
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
 <!-- Code cell -->
 
 
@@ -312,7 +320,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*【参考】-----------------------------------------------------------------------</span><span class="code_comment"><br>
-</span><span class="code_comment">   ちなみに，下記のようにすれば，一発で，f(x)から上記の式が導出できる．</span><span class="code_comment"><br>
+</span><span class="code_comment">   ちなみに，下記のようにすれば，一発で，f(x)から模範解答の第2式が得られる．</span><span class="code_comment"><br>
 </span><span class="code_comment">--------------------------------------------------------------------------------*/</span><span class="code_endofline"><br>
 </span><span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
 </tr></table>
@@ -347,7 +355,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*【参考】=============================================</span><span class="code_comment"><br>
-</span><span class="code_comment">例題11.3では，(2)は区間が指定されていないが，区間(-π≦x≦π)で複素形フーリエ係数</span><span class="code_comment"><br>
+</span><span class="code_comment">設問では，区間が指定されていないが，区間(-π≦x≦π)で複素形フーリエ係数</span><span class="code_comment"><br>
 </span><span class="code_comment">を求めてみよう．</span><span class="code_comment"><br>
 </span><span class="code_comment">==================================================*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
@@ -916,6 +924,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex11_3(2)_htmlimg/Ex11_3(2).wxmx">here</a>.</small>
  </body>
 </html>

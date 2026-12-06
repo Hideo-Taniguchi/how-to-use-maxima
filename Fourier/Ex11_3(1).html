@@ -382,8 +382,8 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*【留意事項】</span><span class="code_comment"><br>
-</span><span class="code_comment">factor関数では，出典のテキストp73の下から3行目の式のように，都合良く，</span><span class="code_comment"><br>
-</span><span class="code_comment">(exp(π)-exp(-π))ではくくってくれない．そのために，下記の作業を行う．*/</span><span class="code_endofline">;</span>  </span></td>
+</span><span class="code_comment">factor関数では，模範解答に現れる (exp(π) －exp(-π)) で，くくってくれない．</span><span class="code_comment"><br>
+</span><span class="code_comment">そのために，下記の作業を行う．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -489,9 +489,8 @@
 (%i9)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式が，出典のテキストp73の下から3行目の c_n の式である．</span><span class="code_comment"><br>
-</span><span class="code_comment">複素形フーリエ級数を定義するために，上式(c_nの式)を，</span><span class="code_comment"><br>
-</span><span class="code_comment">nを含む項と含まない項に分離する．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*上記の式が，c_n の式である．複素形フーリエ級数を定義するために，</span><span class="code_comment"><br>
+</span><span class="code_comment">上式(c_nの式)を，nを含む項と含まない項に分離する．*/</span><span class="code_endofline"><br>
 </span><span class="code_variable">sep_c_n</span><span class="code_operator">:</span> <span class="code_function">partition</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
@@ -763,7 +762,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*===複素形フーリエ級数の実数形の式(出典のテキストp74の6行目の式)を導いてみよう===*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*次に，複素形フーリエ級数の実数形の式を導く．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -778,8 +777,8 @@
   <td><span class="input">
 <span class="code_comment">/*nの正負の値を対にした計算</span><span class="code_comment"><br>
 </span><span class="code_comment">       nfunc_cn(n) * exp(inx) + nfunc_cn(-n) * exp(-inx)</span><span class="code_comment"><br>
-</span><span class="code_comment">をする．この際，n=0の場合は，二重カウントされるので注意すること．</span><span class="code_comment"><br>
-</span><span class="code_comment">(これは，出典のテキストp74の2行目の計算と似た計算である．)*/</span><span class="code_endofline">;</span>  </span></td>
+</span><span class="code_comment">をする．</span><span class="code_comment"><br>
+</span><span class="code_comment">ただし，この式では，n=0の場合は，二重カウントされるので後でその補正をすること．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -983,7 +982,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*上式は，n=0の場合，二重にカウントしていることを考慮して，</span><span class="code_comment"><br>
-</span><span class="code_comment">出典のテキストp74の6行目の式のような形で，複素形フーリエ級数の実数形の式を表してみよう．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">複素形フーリエ級数の実数形の式を表してみよう．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">CFS_R</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">coefterm_cn</span> <span class="code_operator">·</span> <span class="code_operator">(</span><span class="code_function">nf_cn_einx_pair_</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_endofline"><br>
 </span>                                                    <span class="code_operator">+</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">nf_cn_einx_pair_</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
@@ -1285,8 +1284,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*上記に示す通り，trunc(CFS_R(x,3))では，trunc関数が機能しない．</span><span class="code_comment"><br>
-</span><span class="code_comment">よって，coefterm_cnの後にtrunc関数を入れる．これにより，出典のテキストp74</span><span class="code_comment"><br>
-</span><span class="code_comment">の6行目の式のような形になる．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">よって，coefterm_cnの後にtrunc関数を入れる．これにより，模範解答のような式の形になる．*/</span><span class="code_endofline"><br>
 </span><span class="code_variable">coefterm_cn</span> <span class="code_operator">·</span> <span class="code_function">trunc</span><span class="code_operator">(</span><span class="code_function">nf_cn_einx_pair_</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_endofline"><br>
 </span>                                    <span class="code_operator">+</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">nf_cn_einx_pair_</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
@@ -1370,6 +1368,16 @@
 </div>
 
 
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
 <!-- Code cell -->
 
 
@@ -1378,7 +1386,10 @@
 (%i23)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数と複素形フーリエ級数の部分和をグラフ描画して比較する．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">{cos(nx), sin(nx)}までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，{cos(Nx), sin(Nx)}までの部分和を表すので，</span><span class="code_comment"><br>
+</span><span class="code_comment">S_1はFS(x, 1), S_2はFS(x, 2), S_3はFS(x, 3)となる．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">wxdraw2d</span><span class="code_operator">(</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font</span><span class="code_operator">=</span><span class="code_string">&quot;Arial&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*フォント*/</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font_size</span><span class="code_operator">=</span><span class="code_number">12</span><span class="code_endofline">,</span> <span class="code_comment">/*フォントサイズ*/</span><span class="code_endofline"><br>
@@ -1416,6 +1427,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex11_3(1)_htmlimg/Ex11_3(1).wxmx">here</a>.</small>
  </body>
 </html>

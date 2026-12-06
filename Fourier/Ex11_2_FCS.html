@@ -568,7 +568,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式を整理する*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*模範解答に似た式にするために，上記の式を整理する*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -672,11 +672,36 @@
 
 <table><tr><td>
   <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*これで，模範解答の式になった．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
 (%i20)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
-</span><span class="code_comment">    n=2k-1なので，(k, n)=(1, 1), (2, 3), (3, 5) ．FS(x, k)はS_n．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">cos(nx)までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，cos((2N-1)x)までの部分和を表すので，</span><span class="code_comment"><br>
+</span><span class="code_comment">S_1はFS(x, 1), S_3はFS(x, 2), S_5はFS(x, 3)となる．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">wxdraw2d</span><span class="code_operator">(</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font</span><span class="code_operator">=</span><span class="code_string">&quot;Arial&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*フォント*/</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font_size</span><span class="code_operator">=</span><span class="code_number">12</span><span class="code_endofline">,</span> <span class="code_comment">/*フォントサイズ*/</span><span class="code_endofline"><br>
@@ -713,17 +738,14 @@
 </div>
 
 
-<!-- Code cell -->
+<!-- Image cell -->
 
 
-<table><tr><td>
-  <span class="prompt">
- -->	
-  </span></td>
-  <td><span class="input">
-<span class="code_comment">/*【参考】 出典のテキストp71の下1行目の式の導出について*/</span><span class="code_endofline">;</span>  </span></td>
-</tr></table>
-
+<div class="image">
+図 2:次に，今回求めたフーリエ級数を利用して，次式を導出してみよう．
+<br>
+  <img src="Ex11_2_FCS_htmlimg/Ex11_2_FCS_20.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
 
 
 <!-- Code cell -->
@@ -958,6 +980,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex11_2_FCS_htmlimg/Ex11_2_FCS.wxmx">here</a>.</small>
  </body>
 </html>

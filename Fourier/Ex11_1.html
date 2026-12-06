@@ -464,11 +464,36 @@
 
 <table><tr><td>
   <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*これで，模範解答の式になった．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
 (%i15)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
-</span><span class="code_comment">    n=2k-1なので，(k, n)=(1, 1), (2, 3), (3, 5) ．FS(x, k)はS_n．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">sin(nx)までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，sin((2N-1)x)までの部分和を表すので，</span><span class="code_comment"><br>
+</span><span class="code_comment">S_1はFS(x, 1), S_3はFS(x, 2), S_5はFS(x, 3)となる．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">wxdraw2d</span><span class="code_operator">(</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font</span><span class="code_operator">=</span><span class="code_string">&quot;Arial&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*フォント*/</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font_size</span><span class="code_operator">=</span><span class="code_number">12</span><span class="code_endofline">,</span> <span class="code_comment">/*フォントサイズ*/</span><span class="code_endofline"><br>
@@ -505,20 +530,14 @@
 </div>
 
 
-<!-- Code cell -->
+<!-- Image cell -->
 
 
-<table><tr><td>
-  <span class="prompt">
- -->	
-  </span></td>
-  <td><span class="input">
-<span class="code_comment">/*【参考】 出典のテキストp71の「ラテプニッツの級数」の表示について．</span><span class="code_comment"><br>
-</span><span class="code_comment">Maximaでは，基本的に，数値だけの級数は総和を計算してしまうので，</span><span class="code_comment"><br>
-</span><span class="code_comment">教科書p71の下から11行目のような式を出力するには，特殊なワザを使わなければならない．</span><span class="code_comment"><br>
-</span><span class="code_comment">以下は，その作業である．*/</span><span class="code_endofline">;</span>  </span></td>
-</tr></table>
-
+<div class="image">
+図 2:今回のフーリエ級数を利用して，下記の「ラテプニッツの級数」を求めてみよう．
+<br>
+  <img src="Ex11_1_htmlimg/Ex11_1_15.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
 
 
 <!-- Code cell -->
@@ -693,7 +712,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式が，「ラテプニッツの級数」である．*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*これで，「ラテプニッツの級数」を示すことができた．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -733,6 +752,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex11_1_htmlimg/Ex11_1.wxmx">here</a>.</small>
  </body>
 </html>

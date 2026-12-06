@@ -324,7 +324,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式を整理する*/</span>  </span></td>
+<span class="code_comment">/*模範解答に似た式にするために，上記の式を整理する*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -415,10 +415,26 @@
 
 <table><tr><td>
   <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*これで，模範解答の式になった．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
 (%i13)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数の部分和をグラフ描画して比較する．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">sin(nx)までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，sin(Nx)までの部分和を表すので，</span><span class="code_comment"><br>
+</span><span class="code_comment">S_1はFS(x, 1), S_2はFS(x, 2), S_3はFS(x, 3)となる．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">wxdraw2d</span><span class="code_operator">(</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font</span><span class="code_operator">=</span><span class="code_string">&quot;Arial&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*フォント*/</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">font_size</span><span class="code_operator">=</span><span class="code_number">12</span><span class="code_endofline">,</span> <span class="code_comment">/*フォントサイズ*/</span><span class="code_endofline"><br>
@@ -456,6 +472,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex11_2_FSS_htmlimg/Ex11_2_FSS.wxmx">here</a>.</small>
  </body>
 </html>

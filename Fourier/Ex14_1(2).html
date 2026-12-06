@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Ex14_1(2)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Ex14_1(2)_htmlimg/Ex14_1(2).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Ex14_1(2)_htmlimg/Ex14_1(2)_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【はじめに】</span><span class="code_comment"><br>
+</span><span class="code_comment">関数f(x)は，奇関数なので，f(x)のフーリエ正弦変換S(τ)を求め，</span><span class="code_comment"><br>
+</span><span class="code_comment">それを反転公式に代入すれば，f(x)のフーリエ積分を求めたことになる．</span><span class="code_comment"><br>
+</span><span class="code_comment">*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f_1</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_number">1</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義 (0≦x≦a)*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>f</mi>
+<mi>1</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*下記は，グラフ描画にしか使用しない．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">f_2</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_operator">−</span><span class="code_number">1</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義  (-a≦x＜0)*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>f</mi>
+<mi>2</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*下記も，グラフ描画にしか使用しない．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">f_3</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_number">0</span><span class="code_endofline">;</span> <span class="code_comment">/*対象の関数の定義 (|x|＞a)*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>f</mi>
+<mi>3</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*設問の条件に従い，aを正の値と仮定する．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">a</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>a</mi>
+<mo>&gt;</mo><mn>0</mn>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*積分区間[0, ∞]のフーリエ正弦変換の定義式に対して，</span><span class="code_comment"><br>
+</span><span class="code_comment">関数f(x)の条件を適用し，積分区間を[0, a]とする．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">S</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">/</span><span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f_1</span><span class="code_operator">(</span><span class="code_variable">ξ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">·</span><span class="code_variable">ξ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">ξ</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>S</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>τ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msqrt><mfrac><mn>2</mn>
+<mi>π</mi>
+</mfrac>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>a</mi>
+</munderover>
+<mrow><mrow><msub><mi>f</mi>
+<mi>1</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>ξ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>&#8290;</mo>
+<mi>ξ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><mi>d</mi>
+<mi>ξ</mi>
+</mrow>
+</mrow></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*S(τ)を計算する*/</span><span class="code_endofline"><br>
+</span><span class="code_function">S</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mfrac><mn>1</mn>
+<mi>τ</mi>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式を同じ分母でまとめる．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">xthru</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*同じ分母でまとめる*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式をS_(τ)と定義しておく．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">S_</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>S_</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>τ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mfrac><mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上記のフーリエ正弦変換S(τ)の反転公式(フーリエ積分)の定義式</span><span class="code_comment"><br>
+</span><span class="code_comment">(ただし，積分を実行しないように，integrate関数の前に「'」を付ける．)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">f_FInt_eq</span><span class="code_operator">:</span>  <span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">/</span><span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_operator">'</span><span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">S_</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">τ</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f_FInt_eq)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<mi>π</mi>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上記がフーリエ積分の【答え】である．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*＝＝＝＝＝＝＝＝＝【これ以降，余談】＝＝＝＝＝＝＝＝＝*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 2:
+<br>
+  <img src="Ex14_1(2)_htmlimg/Ex14_1(2)_10.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 3:上記のフーリエの積分定理より，今回求めたフーリエ積分はx≧0の範囲で，以下の値になる．<br>
+それを実際にMaximaで確認してみよう．
+<br>
+  <img src="Ex14_1(2)_htmlimg/Ex14_1(2)_11.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*        0&lt;x&lt;a の場合                                */</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">&gt;</span><span class="code_number">0</span> <span class="code_function">and</span> <span class="code_variable">x</span><span class="code_endofline">&lt;</span><span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">;</span>   <span class="code_comment">/*xの範囲を仮定する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>x</mi>
+<mo>&gt;</mo><mn>0</mn>
+<mi>,</mi>
+<mi>a</mi>
+<mo>&gt;</mo><mi>x</mi>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f_FInt_eq</span> <span class="code_operator">=</span> <span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">f_FInt_eq</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*「'」で止めていた積分を実行する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o11)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<mi>π</mi>
+</mfrac>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上より，関数f(x)のフーリエ積分が， 0&lt;x&lt;aの場合は 1 になることが確認できた．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*     0&lt;x=a の場合                                   */</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">(</span><span class="code_function">forget</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">&lt;</span><span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_function">assume</span><span class="code_operator">(</span><span class="code_function">equal</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_operator">)</span><span class="code_operator">)</span> <span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*x&lt;aの仮定を無効にして，x=aと仮定する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>equal</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mi>,</mi>
+<mi>a</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i13)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f_FInt_eq</span> <span class="code_operator">=</span> <span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">f_FInt_eq</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*「'」で止めていた積分を実行する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o13)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<mi>π</mi>
+</mfrac>
+<mo>=</mo>
+<mfrac><mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上より，関数f(x)のフーリエ積分が， 0&lt;x=aの場合は 1/2 になることが確認できた．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i14)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*     0&lt;a&lt;x の場合                                   */</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">(</span><span class="code_function">forget</span><span class="code_operator">(</span><span class="code_function">equal</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">&gt;</span><span class="code_variable">a</span><span class="code_operator">)</span> <span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*x=aの仮定を無効にして，x&gt;aと仮定する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o14)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mi>x</mi>
+<mo>&gt;</mo><mi>a</mi>
+</mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i15)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f_FInt_eq</span> <span class="code_operator">=</span> <span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">f_FInt_eq</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*「'」で止めていた積分を実行する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o15)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<mi>π</mi>
+</mfrac>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上より，関数f(x)のフーリエ積分が，0&lt;a&lt;xの場合は 0 になることが確認できた．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i16)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*     x=0 の場合                                        */</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*-------------------------------------------*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">f_FInt_eq</span> <span class="code_operator">=</span> <span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">f_FInt_eq</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*「'」で止めていた積分を実行する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o16)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mi>τ</mi>
+</mfrac>
+<mrow><mi>d</mi>
+<mi>τ</mi>
+</mrow>
+</mrow></mrow>
+<mi>π</mi>
+</mfrac>
+<mo>=</mo>
+<mn>0</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上より，関数f(x)のフーリエ積分が，x=0の場合は 0 になることが確認できた．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i17)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/* %o8のS_(τ) のグラフを描いてみよう．　　　　　　　　　　　　*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*念のため，全変数に対する仮定を全て無効にる．*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">(</span><span class="code_function">facts</span><span class="code_operator">(</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_function">forget</span><span class="code_operator">(</span><span class="code_variable">%%</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o17)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>[</mo><mrow><mo>[</mo><mrow><mi>a</mi>
+<mo>&gt;</mo><mn>0</mn>
+<mi>,</mi>
+<mi>x</mi>
+<mo>&gt;</mo><mn>0</mn>
+<mi>,</mi>
+<mi>x</mi>
+<mo>&gt;</mo><mi>a</mi>
+</mrow>
+<mo>]</mo></mrow>
+<mo>]</mo></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i18)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*図を描くために，aの値を適当に決める．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">a</span><span class="code_operator">:</span> <span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(a)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>2</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i19)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*x軸の描画範囲を設定する*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">(</span><span class="code_variable">x_min</span><span class="code_operator">:</span> <span class="code_operator">−</span><span class="code_number">8</span><span class="code_endofline">,</span> <span class="code_variable">x_max</span><span class="code_operator">:</span> <span class="code_number">8</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o19)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>8</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【事前予告】</span><span class="code_comment"><br>
+</span><span class="code_comment">下記の描画においては，</span><span class="code_comment"><br>
+</span><span class="code_comment">  expt: undefined: 0 to a negative exponent</span><span class="code_comment"><br>
+</span><span class="code_comment">のエラーが出る．</span><span class="code_comment"><br>
+</span><span class="code_comment">S_(τ)がτ=0の場合に，ゼロ割りが起こるためである．</span><span class="code_comment"><br>
+</span><span class="code_comment">極限をとれば，MaximaでもS_(0)の計算はできるが，</span><span class="code_comment"><br>
+</span><span class="code_comment">wxdraw2d関数内でそれを正しく処理できないようなので，あきらめる．</span><span class="code_comment"><br>
+</span><span class="code_comment">グラフは描画されるので，一応，それで良しとする．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i20)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">wxdraw2d</span><span class="code_operator">(</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">font</span><span class="code_operator">=</span><span class="code_string">&quot;Arial&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*フォント*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">font_size</span><span class="code_operator">=</span><span class="code_number">12</span><span class="code_endofline">,</span> <span class="code_comment">/*フォントサイズ*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">xlabel</span><span class="code_operator">=</span><span class="code_string">&quot;x&quot;</span><span class="code_endofline">,</span>  <span class="code_comment">/*x軸のラベル*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">xrange</span><span class="code_operator">=</span><span class="code_operator">[</span><span class="code_variable">x_min</span><span class="code_endofline">,</span> <span class="code_variable">x_max</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_comment">/*xの描画範囲*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">yrange</span><span class="code_operator">=</span><span class="code_operator">[</span><span class="code_operator">−</span><span class="code_number">2</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_comment">/*yの描画範囲*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">xtics</span><span class="code_operator">=</span><span class="code_operator">{</span><span class="code_operator">[</span><span class="code_string">&quot;-4π/a&quot;</span><span class="code_endofline">,</span><span class="code_operator">−</span><span class="code_number">4</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">/</span><span class="code_variable">a</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_string">&quot;-2π/a&quot;</span><span class="code_endofline">,</span><span class="code_operator">−</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">/</span><span class="code_variable">a</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_string">&quot;-a&quot;</span><span class="code_endofline">,</span><span class="code_operator">−</span><span class="code_variable">a</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_endofline"><br>
+</span>        <span class="code_operator">[</span><span class="code_string">&quot;0&quot;</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_string">&quot;a&quot;</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_string">&quot;2π/a&quot;</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">/</span><span class="code_variable">a</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_string">&quot;4π/a&quot;</span><span class="code_endofline">,</span> <span class="code_number">4</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">/</span><span class="code_variable">a</span><span class="code_operator">]</span><span class="code_operator">}</span><span class="code_endofline">,</span> <span class="code_comment">/*x軸目盛り書式*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">ytics</span><span class="code_operator">=</span><span class="code_operator">{</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">}</span><span class="code_endofline">,</span> <span class="code_comment">/*y軸目盛り書式*/</span><span class="code_endofline"><br>
+</span>    <span class="code_comment">/*grid=true, */</span><span class="code_comment">/*格子あり*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key_pos</span><span class="code_operator">=</span><span class="code_variable">top_left</span><span class="code_endofline">,</span> <span class="code_comment">/*範例の位置*/</span><span class="code_endofline"><br>
+</span>    <span class="code_comment">/*========これ以降，各関数の描画=======*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">color</span><span class="code_operator">=</span><span class="code_variable">blue</span><span class="code_endofline">,</span> <span class="code_comment">/*色*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;f(x)&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*範例*/</span><span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">f_3</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span>  <span class="code_variable">x_min</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*f(x)=0の描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*次の描画は範例なし*/</span><span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">f_2</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">a</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*f(x)=-1の描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*次の描画は範例なし*/</span>    <span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">f_1</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*f(x)=1の描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*次の描画は範例なし*/</span>    <span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">a</span><span class="code_endofline">,</span> <span class="code_variable">x_max</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*f(x)=0の描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">point_type</span><span class="code_operator">=</span><span class="code_variable">circle</span><span class="code_endofline">,</span> <span class="code_comment">/*マークは円*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">point_size</span><span class="code_operator">=</span><span class="code_number">1</span><span class="code_endofline">.</span><span class="code_number">5</span><span class="code_endofline">,</span>    <span class="code_comment">/*マークサイズ*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">color</span><span class="code_operator">=</span><span class="code_variable">blue</span><span class="code_endofline">,</span> <span class="code_comment">/*色*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*次の描画は範例なし*/</span><span class="code_endofline"><br>
+</span>    <span class="code_function">points</span><span class="code_operator">(</span><span class="code_operator">[</span><span class="code_operator">[</span><span class="code_operator">−</span><span class="code_variable">a</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_operator">]</span><span class="code_endofline">,</span> <span class="code_operator">[</span><span class="code_variable">a</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_operator">]</span><span class="code_operator">]</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*指定の位置に円を描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">color</span><span class="code_operator">=</span><span class="code_string">&quot;black&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*色*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;C(x)&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*範例*/</span><span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">S_</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x_min</span><span class="code_endofline">,</span> <span class="code_variable">x_max</span><span class="code_operator">)</span> <span class="code_comment">/*C(x)の描画*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">wxplot_size</span><span class="code_operator">=</span><span class="code_operator">[</span><span class="code_number">800</span><span class="code_endofline">,</span><span class="code_number">600</span><span class="code_operator">]</span><span class="code_endofline">;</span> <span class="code_comment">/*描画ピクセルサイズ(横, 縦)*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnalign="left">
+<mtr><mtd><mtext></mtext></mtd><mtd><mo>expt: undefined: 0 to a negative exponent.</mo>
+</mtd></mtr>
+</mtable></math>
+</div>
+<div class="equation">
+  <span class="eqlabel">(%t20)</span>
+</div>
+  <img src="Ex14_1(2)_htmlimg/Ex14_1(2)_24.png" width="798" style="max-width:90%;" loading="lazy" alt=" (Graphics) "><br>
+
+<div class="equation">
+  <span class="eqlabel">(%o20)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"></math>
+</div>
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ </body>
+</html>

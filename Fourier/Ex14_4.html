@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Ex14_4</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Ex14_4_htmlimg/Ex14_4.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Ex14_4_htmlimg/Ex14_4_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">x</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msup><mi>%e</mi>
+<mfrac><mrow><mo>-</mo><msup><mi>x</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*フーリエ変換の定義式*/</span><span class="code_endofline"><br>
+</span><span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_number">1</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">ξ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">τ</span><span class="code_operator">·</span><span class="code_variable">ξ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">ξ</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">inf</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>F</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>τ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mfrac><mn>1</mn>
+<msqrt><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>π</mi>
+</mrow>
+</msqrt>
+</mfrac>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mrow><mo>-</mo><mi>inf</mi>
+</mrow>
+<mi>inf</mi>
+</munderover>
+<mrow><mrow><mi>f</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>ξ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>&#8290;</mo>
+<mi>ξ</mi>
+</mrow>
+</msup>
+</mrow>
+<mrow><mi>d</mi>
+<mi>ξ</mi>
+</mrow>
+</mrow></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*F(τ)を計算する*/</span><span class="code_endofline"><br>
+</span><span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式が【答え】．</span><span class="code_comment"><br>
+</span><span class="code_comment">Maximaだと，すぐに答えが求まってしまう．(ちょー，楽だ～．3行で終わってしまう．)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*＝＝＝＝＝＝＝＝＝【これ以降，余談】＝＝＝＝＝＝＝＝＝*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/* 参考として，F(τ)の導出過程を追ってみよう．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上記のフーリエ変換F(τ)の定義式 (表示用)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">F_τ</span> <span class="code_operator">=</span> <span class="code_number">1</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_operator">'</span><span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f</span><span class="code_operator">(</span><span class="code_variable">ξ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">τ</span><span class="code_operator">·</span><span class="code_variable">ξ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">ξ</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">inf</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi>
+<mi>τ</mi>
+</msub>
+<mo>=</mo>
+<mfrac><mrow><munderover><mo>&#x222B;</mo><mrow><mo>-</mo><mi>inf</mi>
+</mrow>
+<mi>inf</mi>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo><mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>ξ</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mo>)</mo></mrow>
+<mo>-</mo><mfrac><msup><mi>ξ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>ξ</mi>
+</mrow>
+</mrow><mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*(ξ+iτ)/sqrt(2) = t とおいて，上式の右辺を置換積分しよう．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">changevar</span><span class="code_operator">(</span><span class="code_function">rhs</span><span class="code_operator">(</span><span class="code_variable">%o4</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_operator">(</span><span class="code_variable">ξ</span><span class="code_operator">+</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">−</span><span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">t</span><span class="code_endofline">,</span> <span class="code_variable">ξ</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*置換積分*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><munderover><mo>&#x222B;</mo><mi>minf</mi>
+<mi>inf</mi>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mfrac><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>t</mi>
+</mrow>
+</mrow><msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*分かりやすくしたいので，上式の分子の指数部を展開する*/</span><span class="code_endofline"><br>
+</span><span class="code_function">expand</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><munderover><mo>&#x222B;</mo><mi>minf</mi>
+<mi>inf</mi>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo><mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+<mo>-</mo><msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>t</mi>
+</mrow>
+</mrow><msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*Maximaでは，積分に関わらない定数項 exp(-τ^2/2) を積分の外に出す</span><span class="code_comment"><br>
+</span><span class="code_comment">簡単な方法がないので，“力わざ”で行う．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式で，tの積分に関わらない定数項を変数tmpで準備する．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">tmp</span><span class="code_operator">:</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">τ</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(tmp)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o6の被積分関数の識別番号の確認*/</span><span class="code_endofline"><br>
+</span><span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">%o6</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mo>-</mo><mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+<mo>-</mo><msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o6の積分の定数項を外に出す操作</span><span class="code_comment"><br>
+</span><span class="code_comment">(被積分関数をtmpで割って，式全体にtmpを掛ける)*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">tmp</span> <span class="code_operator">·</span> <span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_function">expand</span><span class="code_operator">(</span><span class="code_variable">piece</span><span class="code_operator">/</span><span class="code_variable">tmp</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%o6</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mi>minf</mi>
+<mi>inf</mi>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>t</mi>
+</mrow>
+</mrow></mrow>
+<msqrt><mi>π</mi>
+</msqrt>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*次に，上式の分子の積分の識別番号の確認*/</span><span class="code_endofline"><br>
+</span><span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x222B;</mo><mi>minf</mi>
+<mi>inf</mi>
+</munderover>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<msup><mi>t</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</msup>
+<mrow><mi>d</mi>
+<mi>t</mi>
+</mrow>
+</mrow></math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式の積分の値を求める．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Int_exp_mt2</span><span class="code_operator">:</span> <span class="code_function">ev</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_variable">nouns</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*指定の式を評価する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Int_exp_mt2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msqrt><mi>π</mi>
+</msqrt>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o9の分子の積分値がsqrt(π)なので，それで置き換える．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_variable">Int_exp_mt2</span><span class="code_endofline">,</span> <span class="code_variable">%o9</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mfrac><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mn>2</mn>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*以上，人が手計算でやるような導出を行ってみた．</span><span class="code_comment"><br>
+</span><span class="code_comment">関数exp(-x^2/2)のフーリエ変換F(τ)は，それ自身になることが確認できた．</span><span class="code_comment"><br>
+</span><span class="code_comment">(xとτの違いはあるけども...)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ </body>
+</html>

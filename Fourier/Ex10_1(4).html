@@ -841,7 +841,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の式を整理する*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*模範解答に似た式にするために，上記の式を整理する*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -960,12 +960,23 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
-</span><span class="code_comment">   【注意点】 教科書p68図10.4のS_1, S_2, S_4の番号はnの値であるが，</span><span class="code_comment"><br>
-</span><span class="code_comment">                    FS(x, ?)の?は，kの値(k=(n+1)/2)である．したがって，</span><span class="code_comment"><br>
-</span><span class="code_comment">                       S_1は，FS(x, 0)</span><span class="code_comment"><br>
-</span><span class="code_comment">                       S_2は，FS(x, 1)</span><span class="code_comment"><br>
-</span><span class="code_comment">                       S_4は，FS(x, 2)   になる．*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*これで，模範解答のような式になった．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">sin(nx)までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，sin(2Nx)までの部分和を表すので，</span><span class="code_comment"><br>
+</span><span class="code_comment">S_1はFS(x, 0), S_2はFS(x, 1), S_4はFS(x, 2)となる．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -1022,6 +1033,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex10_1(4)_htmlimg/Ex10_1(4).wxmx">here</a>.</small>
  </body>
 </html>

@@ -624,7 +624,8 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*周期2Lのフーリエ級数の式を，Nを用いて仮定義する．</span><span class="code_comment"><br>
-</span><span class="code_comment">    n=2k-1にしたことを考慮して，式を定義する．*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">n=2k-1にしたことを考慮して，式を定義する．</span><span class="code_comment"><br>
+</span><span class="code_comment">(sinの角振動数の最大値は，cosの角振動数の最大値と同じになるように定義する．)*/</span><span class="code_endofline"><br>
 </span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">a_0</span><span class="code_operator">/</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">a_n_odd</span><span class="code_operator">(</span><span class="code_variable">k</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">k</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">L</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">k</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span> <span class="code_endofline"><br>
 </span>                             <span class="code_operator">+</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">b_n</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">L</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">N</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>   </span></td>
 </tr></table>
@@ -801,7 +802,7 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*参考として，cos(n*π/L), sin(n*π/L)に関して，n=3までフーリエ級数の式を展開する．</span><span class="code_comment"><br>
-</span><span class="code_comment">   ただし，n=2k-1なので，k=(n+1)/2=(3+1)/2=2までとなるので，*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">ただし，n=2k-1なので，k=(n+1)/2=(3+1)/2=2までとなるので，*/</span><span class="code_endofline"><br>
 </span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
@@ -904,9 +905,9 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*上記だと，sinとcosで分けて表示できないので，分かりにくい．</span><span class="code_comment"><br>
-</span><span class="code_comment">    出典のテキストp75の下から3,4行目の式で表すには，下記のようにすれば良い．</span><span class="code_comment"><br>
-</span><span class="code_comment">     boxで囲まれた領域内は式が崩れずに保存される．</span><span class="code_comment"><br>
-</span><span class="code_comment">     まず，%o20において，総和に掛かっている係数用の変数を用意する．*/</span><span class="code_endofline">;</span>  </span></td>
+</span><span class="code_comment">模範解答に似た式にするためには，下記のようにすれば良い．</span><span class="code_comment"><br>
+</span><span class="code_comment">(なお，今回は，模範解答の式を示すために，sumでは項数を指定する．) </span><span class="code_comment"><br>
+</span><span class="code_comment">まず，%o20において，総和に掛かっている係数用の変数を用意する．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -960,10 +961,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i25)	
+(%i23)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*下記のようにすれば，出典のテキストp75の下から3,4行目のような式になる．*/</span><span class="code_endofline"><br>
+<span class="code_comment">/*下記のようにすれば，wxmxファイルでは，模範解答のような式になる．</span><span class="code_comment"><br>
+</span><span class="code_comment">(wxmxファイルでは，boxで囲まれた領域内は式が崩れずに保存される．)</span><span class="code_comment"><br>
+</span><span class="code_comment">(【注意】 htmlファイルにエクスポートすると，box枠が消えるようだ．</span><span class="code_comment"><br>
+</span><span class="code_comment">wxMaxima 26.08.0のバグだと思う．残念．)*/</span><span class="code_endofline"><br>
 </span><span class="code_variable">a_0</span><span class="code_operator">/</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_variable">Coef_cos</span> <span class="code_operator">·</span> <span class="code_function">box</span><span class="code_operator">(</span> <span class="code_function">trunc</span><span class="code_operator">(</span> <span class="code_endofline"><br>
 </span>                                               <span class="code_function">expand</span><span class="code_operator">(</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">a_n_odd</span><span class="code_operator">(</span><span class="code_variable">k</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">k</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">L</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">k</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span> <span class="code_endofline"><br>
 </span>                                               <span class="code_operator">/</span><span class="code_variable">Coef_cos</span> <span class="code_operator">)</span> <span class="code_endofline"><br>
@@ -974,7 +978,7 @@
 </span>                                           <span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o25)</span>
+  <span class="eqlabel">(%o23)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>4</mn>
 <mo>&#8290;</mo>
 <menclose notation="box"><mrow><mrow><mi>cos</mi>
@@ -1073,6 +1077,16 @@
 </div>
 
 
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
 <!-- Code cell -->
 
 
@@ -1081,9 +1095,10 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
-</span><span class="code_comment">  cos(n*π/L), sin(n*π/L)に関して，n=5までのフーリエ級数の部分和S_5は，</span><span class="code_comment"><br>
-</span><span class="code_comment">  FS(x, ?)の?はkの値(k=(n+1)/2)なので，FS(x, 3)である．*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*次に，対象関数とフーリエ級数の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">{cos(n*π/L), sin(n*π/L)}までの部分和をS_nとするとき，</span><span class="code_comment"><br>
+</span><span class="code_comment">上記で求めた FS(x, N)は，[cos{(2N-1)πx/L}, sin{(2N-1)πx/L}}までの</span><span class="code_comment"><br>
+</span><span class="code_comment">部分和を表すので，n=5までの部分和S_nは，FS(x, 3)となる．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -1096,7 +1111,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*出典のテキストp76では，区間[-2, 2]の左側[-4, -2]と右側[2, 4]にもグラフを描いている．</span><span class="code_comment"><br>
+<span class="code_comment">/*出典のテキストと同様に，区間[-2, 2]の左側[-4, -2]と右側[2, 4]にもグラフを描くことにする．</span><span class="code_comment"><br>
 </span><span class="code_comment">  左側[-4, 2]のグラフは，[0, 2]のグラフを描くのでx方向に+4</span><span class="code_comment"><br>
 </span><span class="code_comment">  右側[2, 4]のグラフは，[-2, 0]のグラフを描くのでx方向に-4</span><span class="code_comment"><br>
 </span><span class="code_comment">  の平行移動である．これを，踏まえて，*/</span><span class="code_endofline">;</span>  </span></td>
@@ -1156,6 +1171,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Rei12_1_htmlimg/Rei12_1.wxmx">here</a>.</small>
  </body>
 </html>

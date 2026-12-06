@@ -827,7 +827,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*出典のテキストp77の10行目のように，4L/π^2でくくって，「+...」も表示させたいのであれば，</span><span class="code_comment"><br>
+<span class="code_comment">/*模範解答のように，4L/π^2でくくって，「+...」も表示させたいのであれば，</span><span class="code_comment"><br>
 </span><span class="code_comment">下記のようにやれば良い．ただし，各項の分母は2乗の形にはできないし，</span><span class="code_comment"><br>
 </span><span class="code_comment">項の末尾が「－...」にもできないが，*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
@@ -923,6 +923,16 @@
 </div>
 
 
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
 <!-- Code cell -->
 
 
@@ -931,7 +941,9 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．*/</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">sin(nπx/L)までの部分和をS_nとするとき，S_5を描画してみよう．</span><span class="code_comment"><br>
+</span><span class="code_comment">それは，FS(x,3)である．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -997,8 +1009,8 @@
 </span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_function">f_L</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">L</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*-f_L(-x)の描画*/</span><span class="code_endofline"><br>
 </span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_function">f_R</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">L</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">L</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">,</span>  <span class="code_comment">/*-f_R(-x)の描画*/</span><span class="code_endofline"><br>
 </span>    <span class="code_variable">color</span><span class="code_operator">=</span><span class="code_string">&quot;black&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*色*/</span><span class="code_endofline"><br>
-</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;S_3&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*範例*/</span><span class="code_endofline"><br>
-</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">L</span><span class="code_endofline">,</span> <span class="code_variable">L</span><span class="code_operator">)</span>  <span class="code_comment">/*S_3の描画*/</span><span class="code_endofline"><br>
+</span>    <span class="code_variable">key</span><span class="code_operator">=</span><span class="code_string">&quot;S_5&quot;</span><span class="code_endofline">,</span> <span class="code_comment">/*範例*/</span><span class="code_endofline"><br>
+</span>    <span class="code_function">explicit</span><span class="code_operator">(</span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">L</span><span class="code_endofline">,</span> <span class="code_variable">L</span><span class="code_operator">)</span>  <span class="code_comment">/*S_5の描画*/</span><span class="code_endofline"><br>
 </span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">wxplot_size</span><span class="code_operator">=</span><span class="code_operator">[</span><span class="code_number">800</span><span class="code_endofline">,</span><span class="code_number">600</span><span class="code_operator">]</span><span class="code_endofline">;</span> <span class="code_comment">/*描画ピクセルサイズ(横, 縦)*/</span>  </span></td>
 </tr></table>
 <div class="equation">
@@ -1013,6 +1025,5 @@
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex12_2_FSS_htmlimg/Ex12_2_FSS.wxmx">here</a>.</small>
  </body>
 </html>

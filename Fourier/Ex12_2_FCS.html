@@ -79,7 +79,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i4)	
+(%i3)	
   </span></td>
   <td><span class="input">
 <span class="code_operator">(</span><span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">L</span><span class="code_endofline">,</span> <span class="code_variable">real</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_function">assume</span><span class="code_operator">(</span><span class="code_variable">L</span><span class="code_endofline">&gt;</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*Lは実数で，正の値と仮定する*/</span>  </span></td>
@@ -92,7 +92,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i5)	
+(%i4)	
   </span></td>
   <td><span class="input">
 <span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*nを整数として定義*/</span>  </span></td>
@@ -105,7 +105,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i6)	
+(%i5)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*周期2L，積分区間[0, L]におけるフーリエ余弦係数a(n)の定義式*/</span><span class="code_endofline"><br>
@@ -113,7 +113,7 @@
 </span>                   <span class="code_operator">+</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f_R</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">L</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span>  <span class="code_variable">L</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_endofline">,</span> <span class="code_variable">L</span><span class="code_operator">)</span> <span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o6)</span>
+  <span class="eqlabel">(%o5)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>a</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mi>n</mi>
 <mo>)</mo></mrow>
@@ -190,13 +190,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i7)	
+(%i6)	
   </span></td>
   <td><span class="input">
 <span class="code_function">a</span><span class="code_operator">(</span><span class="code_number">0</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*まず，n=0に対して，a(n)の計算実行*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o7)</span>
+  <span class="eqlabel">(%o6)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>L</mi>
 <mn>2</mn>
 </mfrac>
@@ -209,7 +209,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i8)	
+(%i7)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*後でフーリエ級数の式を定義する際に，この結果を使いたいので，</span><span class="code_comment"><br>
@@ -230,13 +230,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i9)	
+(%i8)	
   </span></td>
   <td><span class="input">
 <span class="code_function">a</span><span class="code_operator">(</span><span class="code_variable">n</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*次に，a(n)の計算実行*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o9)</span>
+  <span class="eqlabel">(%o8)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi>
@@ -373,13 +373,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i10)	
+(%i9)	
   </span></td>
   <td><span class="input">
  <span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*因数分解する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o10)</span>
+  <span class="eqlabel">(%o9)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
@@ -422,7 +422,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i11)	
+(%i10)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*とりあえず，上式をa_nとする．*/</span><span class="code_endofline"><br>
@@ -475,7 +475,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*nが奇数の場合と偶数の場合についてそれぞれ見てみる．*/</span>  </span></td>
+<span class="code_comment">/*nが奇数の場合と偶数の場合についてそれぞれ見てみる．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -485,7 +485,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i12)	
+(%i11)	
   </span></td>
   <td><span class="input">
 <span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">k</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*kを整数として定義 (nを場合分けするため)*/</span>  </span></td>
@@ -498,14 +498,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i13)	
+(%i12)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*a_nの式において，nを2k-1と置き換える*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ratsubst</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">k</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">a_n</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*式中の変数の置換する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o13)</span>
+  <span class="eqlabel">(%o12)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>4</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
@@ -556,13 +556,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i14)	
+(%i13)	
   </span></td>
   <td><span class="input">
 <span class="code_function">expand</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*展開する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o14)</span>
+  <span class="eqlabel">(%o13)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>0</mn>
 </math>
 </div>
@@ -576,7 +576,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上記の結果より，nが奇数の場合は，a(n)はゼロであることが分かった．*/</span>  </span></td>
+<span class="code_comment">/*上記の結果より，nが奇数の場合は，a(n)はゼロであることが分かった．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -586,14 +586,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i15)	
+(%i14)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*a_nの式において，nを2kと置き換える*/</span><span class="code_endofline"><br>
 </span><span class="code_function">ratsubst</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">k</span><span class="code_endofline">,</span> <span class="code_variable">n</span><span class="code_endofline">,</span> <span class="code_variable">a_n</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*式中の変数の置換する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o15)</span>
+  <span class="eqlabel">(%o14)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><mo>(</mo><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
@@ -627,13 +627,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i16)	
+(%i15)	
   </span></td>
   <td><span class="input">
 <span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*因数分解する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o16)</span>
+  <span class="eqlabel">(%o15)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mo>-</mo><mn>1</mn>
 </mrow>
 <mo>)</mo></mrow>
@@ -663,7 +663,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i17)	
+(%i16)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*とりあえず，上式をa_n_2kとする．*/</span><span class="code_endofline"><br>
@@ -703,7 +703,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*上式は，kが偶数の場合は0になるので，kが奇数の場合のみを考える．*/</span>  </span></td>
+<span class="code_comment">/*上式は，kが偶数の場合は0になるので，kが奇数の場合のみを考える．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -713,7 +713,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i18)	
+(%i17)	
   </span></td>
   <td><span class="input">
 <span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">m</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">$</span>  <span class="code_comment">/*mを整数として定義 (kを場合分けするため)*/</span>  </span></td>
@@ -726,7 +726,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i19)	
+(%i18)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*フーリエ余弦係数a_n_2kのkが奇数の場合のみを考える．</span><span class="code_comment"><br>
@@ -734,7 +734,7 @@
 </span><span class="code_function">ratsubst</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">m</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">k</span><span class="code_endofline">,</span> <span class="code_variable">a_n_2k</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o19)</span>
+  <span class="eqlabel">(%o18)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
@@ -772,13 +772,13 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i20)	
+(%i19)	
   </span></td>
   <td><span class="input">
 <span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*因数分解する*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o20)</span>
+  <span class="eqlabel">(%o19)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
@@ -808,14 +808,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i21)	
+(%i20)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*上式をmの関数として定義する．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">define</span><span class="code_operator">(</span><span class="code_function">a_n_2k_odd</span><span class="code_operator">(</span><span class="code_variable">m</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o21)</span>
+  <span class="eqlabel">(%o20)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>a_n_2k_odd</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mi>m</mi>
 <mo>)</mo></mrow>
@@ -850,7 +850,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i22)	
+(%i21)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*周期2Lのフーリエ余弦級数の式を，Nを用いて仮定義する．</span><span class="code_comment"><br>
@@ -858,7 +858,7 @@
 </span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">a_0</span><span class="code_operator">/</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_function">sum</span><span class="code_operator">(</span><span class="code_function">a_n_2k_odd</span><span class="code_operator">(</span><span class="code_variable">m</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">m</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">L</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">m</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_variable">N</span><span class="code_operator">)</span> <span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o22)</span>
+  <span class="eqlabel">(%o21)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>FS</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
 <mi>,</mi>
@@ -912,14 +912,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i23)	
+(%i22)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*【答え】 関数f(x)のフーリエ余弦級数*/</span><span class="code_endofline"><br>
 </span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*Nを∞にして，既知の項を置き換える．*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o23)</span>
+  <span class="eqlabel">(%o22)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mi>L</mi>
 <mn>4</mn>
 </mfrac>
@@ -974,14 +974,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i24)	
+(%i23)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*参考として，m=3 (n=10)までフーリエ級数の式を展開する．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">FS</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">3</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o24)</span>
+  <span class="eqlabel">(%o23)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
@@ -1066,8 +1066,8 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*出典のテキストp77の3行目のように，8L/π^2でくくって，「+...」も表示させたいのであれば，</span><span class="code_comment"><br>
-</span><span class="code_comment">下記のようにやれば良い．ただし，各項の分母は2乗の形にはできないが，*/</span>  </span></td>
+<span class="code_comment">/*模範解答のように，2L/π^2でくくって，「+...」も表示させたいのであれば，</span><span class="code_comment"><br>
+</span><span class="code_comment">下記のようにやれば良い．ただし，各項の分母は2乗の形にはできないが，*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -1077,14 +1077,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i25)	
+(%i24)	
   </span></td>
   <td><span class="input">
-<span class="code_variable">CoefTerm</span><span class="code_operator">:</span> <span class="code_operator">−</span><span class="code_number">8</span><span class="code_operator">·</span><span class="code_variable">L</span><span class="code_operator">/</span><span class="code_variable">%pi</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+<span class="code_variable">CoefTerm</span><span class="code_operator">:</span> <span class="code_operator">−</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">L</span><span class="code_operator">/</span><span class="code_variable">%pi</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
   <span class="eqlabel">(CoefTerm)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>8</mn>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
 </mrow>
@@ -1103,21 +1103,21 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i26)	
+(%i25)	
   </span></td>
   <td><span class="input">
  <span class="code_variable">a_0</span><span class="code_operator">/</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_variable">CoefTerm</span> <span class="code_operator">·</span> <span class="code_function">trunc</span><span class="code_operator">(</span><span class="code_function">expand</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_function">%th</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">−</span><span class="code_variable">a_0</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_variable">CoefTerm</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o26)</span>
+  <span class="eqlabel">(%o25)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mi>L</mi>
 <mn>4</mn>
 </mfrac>
-<mo>-</mo><mfrac><mrow><mn>8</mn>
+<mo>-</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>L</mi>
 <mo>&#8290;</mo>
-<mrow><mo>(</mo><mrow><mfrac><mrow><mi>cos</mi>
+<mrow><mo>(</mo><mrow><mrow><mi>cos</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mfrac><mrow><mn>2</mn>
 <mo>&#8290;</mo>
 <mi>π</mi>
@@ -1128,8 +1128,6 @@
 </mfrac>
 <mo>)</mo></mrow>
 </mrow>
-<mn>4</mn>
-</mfrac>
 <mo>+</mo>
 <mfrac><mrow><mi>cos</mi>
 <mo>&#x2061;</mo><mrow><mo>(</mo><mfrac><mrow><mn>6</mn>
@@ -1142,7 +1140,7 @@
 </mfrac>
 <mo>)</mo></mrow>
 </mrow>
-<mn>36</mn>
+<mn>9</mn>
 </mfrac>
 <mo>+</mo>
 <mfrac><mrow><mi>cos</mi>
@@ -1156,7 +1154,7 @@
 </mfrac>
 <mo>)</mo></mrow>
 </mrow>
-<mn>100</mn>
+<mn>25</mn>
 </mfrac>
 <mo>+</mo>
 <mi>...</mi>
@@ -1180,7 +1178,32 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．*/</span>  </span></td>
+<span class="code_comment">/*これで，模範解答のような式になった．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 以下，余談
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*対象関数とフーリエ級数展開の部分和をグラフ描画して比較する．</span><span class="code_comment"><br>
+</span><span class="code_comment">cos(nπx/L)までの部分和をS_nとするとき，S_10を描画してみよう．</span><span class="code_comment"><br>
+</span><span class="code_comment">それは，FS(x,3)である．*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -1190,7 +1213,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i27)	
+(%i26)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*グラフを描画するために，Lに数値を割り当てる．*/</span><span class="code_endofline"><br>
@@ -1208,7 +1231,7 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i28)	
+(%i27)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/* f_L(x), f_R(x)が偶関数なら，</span><span class="code_comment"><br>
@@ -1239,17 +1262,16 @@
 </span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">wxplot_size</span><span class="code_operator">=</span><span class="code_operator">[</span><span class="code_number">800</span><span class="code_endofline">,</span><span class="code_number">600</span><span class="code_operator">]</span><span class="code_endofline">;</span> <span class="code_comment">/*描画ピクセルサイズ(横, 縦)*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%t28)</span>
+  <span class="eqlabel">(%t27)</span>
 </div>
   <img src="Ex12_2_FCS_htmlimg/Ex12_2_FCS_24.png" width="798" style="max-width:90%;" loading="lazy" alt=" (Graphics) "><br>
 
 <div class="equation">
-  <span class="eqlabel">(%o28)</span>
+  <span class="eqlabel">(%o27)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"></math>
 </div>
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
- <small> The source of this Maxima session can be downloaded <a href="Ex12_2_FCS_htmlimg/Ex12_2_FCS.wxmx">here</a>.</small>
  </body>
 </html>

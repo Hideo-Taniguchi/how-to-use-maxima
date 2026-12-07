@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>trigonometric_function(3)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="trigonometric_function(3)_htmlimg/trigonometric_function(3).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 その他
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*  例１　　　　　　　　*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*trigratは，三角関数を含む式を整理・簡約化するための関数</span><span class="code_comment"><br>
+</span><span class="code_comment">らしいが，使用してみないとどんなものかが分からない．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigrat</span><span class="code_operator">(</span><span class="code_function">tan</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を含む式を整理・簡約化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*  例２　　　　　　　　*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Eq1</span><span class="code_operator">:</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">x</span> <span class="code_operator">+</span> <span class="code_variable">%pi</span><span class="code_operator">/</span><span class="code_number">6</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Eq1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+<mo>+</mo>
+<mfrac><mi>π</mi>
+<mn>6</mn>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigrat</span><span class="code_operator">(</span><span class="code_variable">Eq1</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を含む式を整理・簡約化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msqrt><mn>3</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mn>4</mn>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>4</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_variable">Eq1</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msqrt><mn>3</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+<mn>2</mn>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">expand</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>3</mn>
+<mo>&#8290;</mo>
+<msup><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+</mrow>
+<mn>4</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><msqrt><mn>3</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><msup><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+<mn>4</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*この例では，trigrat関数が，整理・簡約化していることが分かる．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*  例３　(trigsimpが役立つ例)　*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*trigsimp は、三角関数や双曲線関数（および指数関数）を含む数式を</span><span class="code_comment"><br>
+</span><span class="code_comment">恒等式を使って簡略化する関数*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">Eq2</span><span class="code_operator">:</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Eq2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<msup><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigsimp</span><span class="code_operator">(</span><span class="code_variable">Eq2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>1</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*  例４　(trigsimpがあまり役立たない例)　　*/</span><span class="code_endofline"><br>
+</span><span class="code_comment">/*－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">Eq3</span><span class="code_operator">:</span> <span class="code_operator">−</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_number">3</span><span class="code_operator">·</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_number">2</span> <span class="code_operator">+</span> <span class="code_variable">x</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(Eq3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><msup><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>3</mn>
+<mo>&#8290;</mo>
+<msup><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mi>x</mi>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigsimp</span><span class="code_operator">(</span><span class="code_variable">Eq3</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<msup><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mi>x</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o11)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<mi>x</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mi>x</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i13)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*trigsimpをかませずに，直接trigreduceすると*/</span><span class="code_endofline"><br>
+</span><span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_variable">Eq3</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o13)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mn>3</mn>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<mi>x</mi>
+<mo>-</mo><mfrac><mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i14)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o14)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mi>x</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i15)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigrat</span><span class="code_operator">(</span><span class="code_variable">Eq3</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を含む式を整理・簡約化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o15)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mi>x</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*trigrat関数，かしこい！*/</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="trigonometric_function(3)_htmlimg/trigonometric_function(3).wxmx">here</a>.</small>
+ </body>
+</html>

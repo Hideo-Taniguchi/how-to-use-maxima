@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>logarithmic_function</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="logarithmic_function_htmlimg/logarithmic_function.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 対数関数
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*ネイピア数 e を底とする対数関数は，log(x)である．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>1</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">^</span><span class="code_variable">a</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.2 対数関数の式整形コマンド
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">radcan</span><span class="code_operator">(</span><span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">·</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*指数・対数・根号などの含まれる式を簡約化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">radcan</span><span class="code_operator">(</span><span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">/</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*指数・対数・根号などの含まれる式を簡約化する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">logcontract</span><span class="code_operator">(</span><span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">+</span> <span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*対数を縮約する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>&#8290;</mo>
+<mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">logcontract</span><span class="code_operator">(</span><span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">−</span> <span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*対数を縮約する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mfrac><mi>x</mi>
+<mi>y</mi>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">logcontract</span><span class="code_operator">(</span> <span class="code_variable">a</span> <span class="code_operator">·</span> <span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_comment">/*対数を縮約する*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">logcontract</span><span class="code_operator">(</span> <span class="code_number">2</span> <span class="code_operator">·</span> <span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*対数を縮約する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>x</mi>
+<mn>2</mn>
+</msup>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【コメント】</span><span class="code_comment"><br>
+</span><span class="code_comment">logcontract(a*log(x))を，log(x^a)と縮約するためには，</span><span class="code_comment"><br>
+</span><span class="code_comment">aが整数でなければならない．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">declare</span><span class="code_operator">(</span><span class="code_variable">a</span><span class="code_endofline">,</span> <span class="code_variable">integer</span><span class="code_operator">)</span><span class="code_endofline">;</span><span class="code_endofline"><br>
+</span><span class="code_function">logcontract</span><span class="code_operator">(</span><span class="code_variable">a</span> <span class="code_operator">·</span> <span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*対数を縮約する*/</span><span class="code_endofline"><br>
+</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>done</mi>
+</math>
+</div>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>x</mi>
+<mi>a</mi>
+</msup>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="logarithmic_function_htmlimg/logarithmic_function.wxmx">here</a>.</small>
+ </body>
+</html>

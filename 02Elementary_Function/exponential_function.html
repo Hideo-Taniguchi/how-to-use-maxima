@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>exponential_function</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="exponential_function_htmlimg/exponential_function.css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 指数関数
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*指数関数(e^x)は，Maximaでは，２通りの書き方があります．</span><span class="code_comment"><br>
+</span><span class="code_comment">１つは %e^x，もう一つは exp(x)です．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f1</span><span class="code_operator">:</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_variable">x</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mi>x</mi>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f2</span><span class="code_operator">:</span> <span class="code_function">exp</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mi>x</mi>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f3</span><span class="code_operator">:</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_variable">a</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.2 指数関数の微分，積分
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*微分*/</span><span class="code_endofline"><br>
+</span><span class="code_function">diff</span><span class="code_operator">(</span><span class="code_variable">f3</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*xによる１回微分*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>%e</mi>
+<mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mi>a</mi>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*積分*/</span><span class="code_endofline"><br>
+</span><span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_variable">f3</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*xによる積分*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><msup><mi>%e</mi>
+<mrow><mi>a</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+<mi>a</mi>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.3 「オイラーの公式」関連
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f4</span><span class="code_operator">:</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">rectform</span><span class="code_operator">(</span><span class="code_variable">f4</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*(実数)+(純虚数)の形にまとめる*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">f5</span><span class="code_operator">:</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">+</span> <span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(f5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">exponentialize</span><span class="code_operator">(</span><span class="code_variable">f5</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*指数関数形式に変換する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+<mo>+</mo>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><msup><mi>%e</mi>
+<mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+<mo>-</mo><msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</msup>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*因数分解する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>%e</mi>
+<mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*【コメント】</span><span class="code_comment"><br>
+</span><span class="code_comment">Maximaでは，cos(x) + i sin(x) から直接，e^(ix) には変換されない．</span><span class="code_comment"><br>
+</span><span class="code_comment">exponentialize関数では，cos(x), sin(x) がそれぞれ指数関数形式に</span><span class="code_comment"><br>
+</span><span class="code_comment">変換されるだけである．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="exponential_function_htmlimg/exponential_function.wxmx">here</a>.</small>
+ </body>
+</html>

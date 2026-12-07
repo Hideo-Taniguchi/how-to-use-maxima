@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>trigonometric_function(2)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="trigonometric_function(2)_htmlimg/trigonometric_function(2).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 三角関数の加法定理
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">+</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">−</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">+</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">−</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">tan</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">+</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><mn>1</mn>
+<mo>-</mo><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigexpand</span><span class="code_operator">(</span><span class="code_function">tan</span><span class="code_operator">(</span><span class="code_variable">x</span> <span class="code_operator">−</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数を展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>-</mo><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+<mrow><mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<mrow><mi>tan</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>y</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.2 三角関数の積を和と差に直す公式
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*これ以降，「(y-x)」ではなく，「(x-y)」にするため*/</span><span class="code_endofline"><br>
+</span><span class="code_function">ordergreat</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">y</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*表示の並びの順序を引数の左の方を高くする*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>done</mi>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>+</mo>
+<mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>-</mo><mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>+</mo>
+<mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>-</mo><mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o10)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>+</mo>
+<mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>-</mo><mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_variable">y</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o11)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>-</mo><mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mrow><mi>x</mi>
+<mo>+</mo>
+<mi>y</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.3 三角関数の和と差を積に直すMaxima関数はありません
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*下記の逆変換は，Maximaではできません．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">+</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">−</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o12)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>B</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>A</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i13)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">+</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">−</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o13)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>A</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>sin</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>B</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i14)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">+</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">−</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o14)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>B</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>A</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i15)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">trigreduce</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_function">sin</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">+</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">sin</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_variable">A</span><span class="code_operator">−</span><span class="code_variable">B</span><span class="code_operator">)</span><span class="code_operator">/</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*三角関数の積を和に直す*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o15)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>A</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>-</mo><mfrac><mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>B</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mn>2</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="trigonometric_function(2)_htmlimg/trigonometric_function(2).wxmx">here</a>.</small>
+ </body>
+</html>

@@ -1,0 +1,103 @@
+@charset "UTF-8";
+
+/*デフォルトのマージンをクリア*/
+h1, h2, h3, h4, h5, h6, p, ul
+{
+  margin: 0;
+}
+
+/*更新日時，HP作成者*/
+.update
+{
+  font-weight: normal;
+}
+
+/*タイトル*/
+.title
+{
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  font-size: 2em;
+}
+
+/*第１見出し*/
+.heading1st
+{
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  margin-left: 1em;
+}
+
+/*第２見出し*/
+.heading2nd
+{
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  margin-left: 2em;
+}
+
+/*見出し．下線付き*/
+div.heading
+{
+  margin-top: 10px;
+  margin-bottom: 1em;
+  margin-left: 1em;
+  padding: 4px 0; /*見出しエリアのパディング(上下，左右)*/
+  border-bottom: 1px #c0c0c0 solid; /*見出しエリアの下境界線*/
+}
+/*見出し．下線付き*/
+div.heading h2
+{
+  margin: 0;
+  padding: 3px 3px 0 5px; /*見出しのパディング(上，右，下，左)*/
+  border-left: 5px #ff8000 solid; /*見出しの左境界線*/
+  font-size: 1.5em;
+  line-height: 100%;
+}
+
+/*本文*/
+p {  line-height: 1.8; }
+
+/*マージン設定*/
+.undertitle { margin-left: 1em; }
+.underheading1st { margin-left: 3em; }
+.underheading2nd { margin-left: 4em; }
+
+/*箇条書き(一番左側の物)*/
+.list1st
+{
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding-left: 2em;
+  line-height: 1.8;
+}
+/*箇条書き(二番目に左側の物．入れ子)*/
+.list2nd { padding-left: 2em; }
+
+/*番号付き箇条書き(一番左側の物)*/
+.numlist1st
+{
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding-left: 2em;
+  line-height: 1.8;
+}
+
+/*表(Type1)の設定*/
+.table1st
+{
+  border-collapse: collapse;  /*セルとセルの間の罫線を１本*/
+  margin-top: 15px;
+  margin-bottom: 15px;
+  margin-left: 2em;
+}
+.table1st th, .table1st td
+{
+  border: 1px solid #000000;  /*罫線の太さ，色*/
+  padding: 8px;
+}
+.table1st th
+{
+  /*background-color: #cccccc;*/ /*見出しセルの背景(灰色)*/
+  background-color: #fff8dc; /*見出しセルの背景(cornsilk)*/
+}

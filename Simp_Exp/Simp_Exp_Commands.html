@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="大学の数学をMaximaを用いて解く">
+    <title>Maximaの使い方</title>
+    <link rel="stylesheet" href="./Simp_Exp_Commands/bksty-indent-color-lh180.css">
+</head>
+
+<body>
+
+    <div class="heading"><h2>変数の宣言，定義</h2></div>
+
+    <div class="underheading1st">
+        <p>下記は，たまに使うので，ここに示しておきます．</p>
+    </div>
+    <div class="underheading2nd">
+        <p>declare(n, integer)$  /*nを整数として定義*/</p>
+        <p>declare(k, integer)$  /*kを整数として定義*/</p>
+        <p>declare(N, integer)$  /*Nを整数として定義*/</p>
+    </div>
+
+    <div class="heading"><h2>式の整形</h2></div>
+
+    <div class="underheading1st">
+        <p>expand(%);  /*展開する*/</p>
+        <p>ratsimp(%);  /*有理式を簡略化する*/</p>
+        <p>factor(%);  /*因数分解する*/</p>
+        <p>xthru(%);  /*同じ分母でまとめる*/</p>
+        <p>multthru(%);  /*部分展開する*/</p>
+        <p>factor(%), dontfactor:[n];  /*nを除外して，因数分解する*/</p>
+    </div>
+
+    <h3 class="heading2nd">factorsum関数は，</h3>
+    <div class="underheading2nd">
+        <p>「x^2 + 2*x」は「x(x+2)」には因数分解してくれないが，
+            「x^2*y^2 + 2*x*y」は，「xy(xy+2)」に因数分解してくれる．
+            ２つ以上の塊(グループ)に関して，因数分解してくれる．
+            (factorで因数分解できなかったものでも，２つ以上の塊であれば，
+            因数分解する．)</p>
+        <p>factorsum(%);  /*グループ単位で因数分解する*/</p>
+    </div>
+    <br>
+
+    <div class="underheading1st">
+        <p>partfrac(%, ●); /*変数●に対して，部分分数に展開する*/</p>
+        <p>distrib(%);  /*分配法則を一度適用する*/</p>
+        <br>
+        <p>rectform(%);  /*(実数)+(純虚数)の形にまとめる*/</p>
+        <p>gfactor(%);  /*複素数の領域まで因数分解する*/</p>
+        <br>
+        <p>trunc(%);  /*級数のような式で表す*/</p>
+    </div>
+
+    <div class="heading"><h2>三角関数，指数関数に関して</h2></div>
+
+    <div class="underheading1st">
+        <p>trigreduce(%);  /*三角関数の積を和に直す*/</p>
+        <p>trigexpand(%);  /*三角関数を展開する*/</p>
+        <p>trigsimp(%);  /*三角関数の1になる部分を省略する*/</p>
+        <p>exponentialize(%); /*指数関数形式に変換する*/</p>
+    </div>
+
+    <div class="heading"><h2>記号の置き換え</h2></div>
+
+    <h3 class="heading2nd">式中の記号を●に置き換える．</h3>
+    <div class="underheading2nd">
+        <p>ratsubst(●, 式中の記号, 式);  /*式中の変数を置換する(展開あり)*/</p>
+        <p>subst(●, 式中の記号, 式);  /*式中の変数を置換する(展開なし)*/</p>
+    </div>
+
+    <div class="heading"><h2>項の置き換え</h2></div>
+
+    <div class="underheading1st">
+        <p>式中の所望の「識別番号の項」を抽出し，それに所望の演算を行い，
+            式を置き換える．抽出は，「piece」という変数で抽出される．</p>
+    </div>
+    <div class="underheading2nd">
+        <p>/*「識別番号の項」に対して，○○して，置換する．*/</p>
+        <p>substpart(pieceに対する所望の演算, 式, 項の識別番号);</p>
+    </div>
+
+    <div class="underheading1st">
+        <p>式に対して，指定した「識別番号」の項を表示する．</p>
+    </div>
+
+    <div class="underheading2nd">
+        <p>part(式, 識別番号);  /*項の識別番号の確認作業*/</p>
+    </div>
+
+
+    <div class="heading"><h2>置換積分</h2></div>
+
+    <div class="underheading1st">
+        <p>式中のxに関する積分を，f(x,y)=0によって，yに関する積分に変換する．</p>
+    </div>
+    <div class="underheading2nd">
+        <p>changevar(式, f(x,y), y, x) /*積分の変数変換(x→y)*/</p>
+    </div>
+
+
+    <div class="heading"><h2>総和(Σ)の式整形</h2></div>
+
+    <div class="underheading1st">
+        <p>sumcontract(%);  /*複数の総和(Σ)を１つの総和(Σ)にまとめる*/</p>
+        <p>intosum(%); /*総和(Σ)の外の係数をΣの内部に入れる*/</p>
+    </div>
+
+    <br>
+    <div class="underheading1st">
+        <p>【留意点】sumcontract関数は，下記の条件が満足されないと機能しない．
+            条件(3)を満足させるために，予め，intosum関数が必要な場合がある．
+        </p>
+
+        <ol class="numlist1st">
+            <li>総和のカウント記号が同じ．</li>
+            <li>開始値，終了値が同じ．値は定数でなければならない．</li>
+            <li>総和の外に係数が掛かっていない．</li>
+
+        </ol>
+    </div>
+
+    <br>
+</body>
+</html>

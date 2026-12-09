@@ -21,7 +21,7 @@
  -->	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*Maximaにおける数学定数*/</span>  </span></td>
+<span class="code_comment">/*Maximaにおける数学定数*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -52,15 +52,53 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i4)	
+(%i2)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*ネイピア数（自然対数の底）e は，「%e」である．*/</span><span class="code_endofline"><br>
 </span><span class="code_function">log</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o4)</span>
+  <span class="eqlabel">(%o2)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>1</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*虚数単位は，「%i」である．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">%i</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mn>1</mn>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*正の実無限大∞は，「inf」である． */</span><span class="code_endofline"><br>
+</span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*lim(1/x)_{x→∞}*/</span><span class="code_endofline"><br>
+</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>0</mn>
 </math>
 </div>
 
@@ -73,49 +111,17 @@
 (%i6)	
   </span></td>
   <td><span class="input">
-<span class="code_comment">/*虚数単位は，「%i」である．*/</span><span class="code_endofline"><br>
-</span><span class="code_variable">%i</span><span class="code_operator">^</span><span class="code_number">2</span><span class="code_endofline">;</span>  </span></td>
-</tr></table>
-<div class="equation">
-  <span class="eqlabel">(%o6)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mn>1</mn>
-</mrow>
-</math>
-</div>
-
-
-<!-- Code cell -->
-
-
-<table><tr><td>
-  <span class="prompt">
-(%i7)	
-  </span></td>
-  <td><span class="input">
-<span class="code_comment">/*正の実無限大∞は，「inf」である． */</span><span class="code_endofline"><br>
-</span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_number">1</span><span class="code_operator">/</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*lim(1/x)_{x→∞}*/</span><span class="code_endofline"><br>
-</span>  </span></td>
-</tr></table>
-<div class="equation">
-  <span class="eqlabel">(%o7)</span>
-  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>0</mn>
-</math>
-</div>
-
-
-<!-- Code cell -->
-
-
-<table><tr><td>
-  <span class="prompt">
-(%i8)	
-  </span></td>
-  <td><span class="input">
-<span class="code_comment">/*負の実無限大-∞は，「minf」である． */</span><span class="code_endofline"><br>
+<span class="code_comment">/*負の実無限大-∞は，「minf」である．または，「-inf」としても同様． */</span><span class="code_endofline"><br>
+</span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">minf</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*lim(e^x)_{x→-∞}*/</span><span class="code_endofline"><br>
 </span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_operator">−</span><span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*lim(e^x)_{x→-∞}*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o8)</span>
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>0</mn>
+</math>
+</div>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>0</mn>
 </math>
 </div>
@@ -132,7 +138,7 @@
 <span class="code_comment">/*＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝</span><span class="code_comment"><br>
 </span><span class="code_comment">【その他】これ以降は，正しく数学の計算を行っていれば，</span><span class="code_comment"><br>
 </span><span class="code_comment">　　　あまりお目に掛からないようなもの．</span><span class="code_comment"><br>
-</span><span class="code_comment">＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝*/</span>  </span></td>
+</span><span class="code_comment">＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
 
@@ -142,14 +148,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i9)	
+(%i7)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*複素無限大，任意の偏角で無限大：「infinity」*/</span><span class="code_endofline"><br>
 </span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_number">2</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*lim((-2)^x)_{x→∞}*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o9)</span>
+  <span class="eqlabel">(%o7)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>infinity</mi>
 </math>
 </div>
@@ -160,14 +166,14 @@
 
 <table><tr><td>
   <span class="prompt">
-(%i12)	
+(%i8)	
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*不定だが，有界：「ind」*/</span><span class="code_endofline"><br>
 </span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_number">1</span><span class="code_operator">)</span><span class="code_operator">^</span><span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*lim((-1)^x)_{x→∞}*/</span>  </span></td>
 </tr></table>
 <div class="equation">
-  <span class="eqlabel">(%o12)</span>
+  <span class="eqlabel">(%o8)</span>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>ind</mi>
 </math>
 </div>
@@ -182,9 +188,29 @@
   </span></td>
   <td><span class="input">
 <span class="code_comment">/*定義されない，もしくは不明：「und」</span><span class="code_comment"><br>
-</span><span class="code_comment">(過去にはundと表示された計算結果は，最近は，infinityかindになるようだ．)*/</span>  </span></td>
+</span><span class="code_comment">(過去にはundと表示された計算結果は，最近は，infinityかindになるようだ．)*/</span><span class="code_endofline">;</span>  </span></td>
 </tr></table>
 
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*undは，wxMaxima26.08.0では，あまりお目に掛からなくなったが，</span><span class="code_comment"><br>
+</span><span class="code_comment">ガウス分布の積分を表す特殊関数erfに純虚数無限大を代入すると，undが</span><span class="code_comment"><br>
+</span><span class="code_comment">出力されるようだ．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">limit</span><span class="code_operator">(</span><span class="code_function">erf</span><span class="code_operator">(</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">x</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o9)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>und</mi>
+</math>
+</div>
 
  <hr>
  <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>

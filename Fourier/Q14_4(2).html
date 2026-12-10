@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Q14_4(2)</title>
+  <meta name="generator" content="wxMaxima">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" type="text/css" href="Q14_4(2)_htmlimg/Q14_4(2).css">
+ </head>
+ <body>
+
+<!-- ****************************************************** -->
+<!-- *        Created with wxMaxima version 26.08.0       * -->
+<!-- ****************************************************** -->
+
+
+<!-- Image cell -->
+
+
+<div class="image">
+図 1:
+<br>
+  <img src="Q14_4(2)_htmlimg/Q14_4(2)_0.jpg" style="max-width:90%;" loading="lazy" alt="Diagram">
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i1)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">f_1</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">x</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">cos</span><span class="code_operator">(</span><span class="code_variable">x</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*対象の関数の定義 (x≧0)*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>f</mi>
+<mi>1</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo>
+<mi>x</mi>
+</mrow>
+</msup>
+<mo>&#8290;</mo>
+<mrow><mi>cos</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>x</mi>
+<mo>)</mo></mrow>
+</mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i2)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*フーリエ変換の定義式に対して，</span><span class="code_comment"><br>
+</span><span class="code_comment">関数f(x)の条件を適用し，積分区間を[0, ∞]とする．*/</span><span class="code_endofline"><br>
+</span><span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_operator">:</span><span class="code_operator">=</span> <span class="code_number">1</span><span class="code_operator">/</span><span class="code_function">sqrt</span><span class="code_operator">(</span><span class="code_number">2</span><span class="code_operator">·</span><span class="code_variable">%pi</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_function">integrate</span><span class="code_operator">(</span><span class="code_function">f_1</span><span class="code_operator">(</span><span class="code_variable">ξ</span><span class="code_operator">)</span> <span class="code_operator">·</span> <span class="code_variable">%e</span><span class="code_operator">^</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">%i</span><span class="code_operator">·</span><span class="code_variable">τ</span><span class="code_operator">·</span><span class="code_variable">ξ</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">ξ</span><span class="code_endofline">,</span> <span class="code_number">0</span><span class="code_endofline">,</span> <span class="code_variable">inf</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>F</mi>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>τ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mi>:=</mi>
+<mfrac><mn>1</mn>
+<msqrt><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>π</mi>
+</mrow>
+</msqrt>
+</mfrac>
+<mo>&#8290;</mo>
+<mrow><munderover><mo>&#x222B;</mo><mn>0</mn>
+<mi>inf</mi>
+</munderover>
+<mrow><mrow><msub><mi>f</mi>
+<mi>1</mi>
+</msub>
+<mo>&#x2061;</mo><mrow><mo>(</mo><mi>ξ</mi>
+<mo>)</mo></mrow>
+</mrow>
+<mo>&#8290;</mo>
+<msup><mi>%e</mi>
+<mrow><mo>-</mo><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>&#8290;</mo>
+<mi>ξ</mi>
+</mrow>
+</msup>
+</mrow>
+<mrow><mi>d</mi>
+<mi>ξ</mi>
+</mrow>
+</mrow></mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i3)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*F(τ)を計算する*/</span><span class="code_endofline"><br>
+</span><span class="code_function">F</span><span class="code_operator">(</span><span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o3)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>-</mo><mn>2</mn>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+<mo>-</mo><mfrac><mn>1</mn>
+<mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>-</mo><mn>2</mn>
+</mrow>
+</mfrac>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i4)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">rectform</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*上式を(実数)+(純虚数)の形にまとめる*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o4)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+<mrow><msup><mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+<mo>-</mo><mfrac><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mrow><msup><mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+</mrow>
+</mfrac>
+<mo>+</mo>
+<mfrac><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mi>τ</mi>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><msup><mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+<mo>-</mo><mfrac><mrow><mn>2</mn>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+</mrow>
+<mrow><msup><mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i5)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">factor</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_operator">)</span><span class="code_endofline">,</span> <span class="code_variable">dontfactor</span><span class="code_operator">:</span><span class="code_operator">[</span><span class="code_variable">τ</span><span class="code_operator">]</span><span class="code_endofline">;</span>  <span class="code_comment">/*τを除外して，因数分解する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o5)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>3</mn>
+</msup>
+<mo>-</mo><msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>-</mo><mn>2</mn>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>4</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i6)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*最後に，上式の分子に－を掛けて，式の先頭にもマイナス付ける．*/</span><span class="code_endofline"><br>
+</span><span class="code_operator">−</span><span class="code_function">substpart</span><span class="code_operator">(</span><span class="code_operator">−</span><span class="code_variable">piece</span><span class="code_endofline">,</span> <span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o6)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mo>-</mo><mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<msup><mi>τ</mi>
+<mn>3</mn>
+</msup>
+</mrow>
+<mo>)</mo></mrow>
+<mo>+</mo>
+<msup><mi>τ</mi>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mn>2</mn>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><msup><mi>τ</mi>
+<mn>4</mn>
+</msup>
+<mo>+</mo>
+<mn>4</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*上式が【答え】．</span><span class="code_comment"><br>
+</span><span class="code_comment">(Maximaでは，sqrt(2π)の式は出力できないので，それはあきらめる．)*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Subsubsection cell -->
+
+
+<div class="subsubsect">
+<p>
+  0.0.1 これ以降，余談
+</p>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－</span><span class="code_comment"><br>
+</span><span class="code_comment">ところで，出典のテキストの模範解答(p128の下から1行目の左側の等式)が</span><span class="code_comment"><br>
+</span><span class="code_comment">おかしいので，確認してみよう．</span><span class="code_comment"><br>
+</span><span class="code_comment">－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i7)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">gfactor</span><span class="code_operator">(</span><span class="code_variable">%o3</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*複素数の領域まで因数分解する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o7)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+<mrow><msqrt><mn>2</mn>
+</msqrt>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i8)	
+  </span></td>
+  <td><span class="input">
+<span class="code_function">partfrac</span><span class="code_operator">(</span><span class="code_variable">%</span><span class="code_endofline">,</span> <span class="code_variable">τ</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*上式を部分分数に展開する*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o8)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mi>%i</mi>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+<mo>-</mo><mfrac><mi>%i</mi>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－</span><span class="code_comment"><br>
+</span><span class="code_comment">出典のテキストの模範解答と比較するために，</span><span class="code_comment"><br>
+</span><span class="code_comment">上式の第1項目と第2項目について，それぞれ分子と分母にiを掛けてみる．</span><span class="code_comment"><br>
+</span><span class="code_comment">－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i9)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term1</span><span class="code_operator">:</span> <span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">%o8</span><span class="code_endofline">,</span> <span class="code_number">1</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*%o12の第1項目の抽出*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term1)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mi>%i</mi>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i10)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term1_bunshi</span><span class="code_operator">:</span> <span class="code_function">expand</span><span class="code_operator">(</span><span class="code_function">ratnumer</span><span class="code_operator">(</span><span class="code_variable">term1</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%i</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*分子にiを掛ける*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term1_bunshi)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>1</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i11)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term1_bunbo</span><span class="code_operator">:</span> <span class="code_function">factor</span><span class="code_operator">(</span><span class="code_function">expand</span><span class="code_operator">(</span><span class="code_function">denom</span><span class="code_operator">(</span><span class="code_variable">term1</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%i</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*分母にiを掛ける*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term1_bunbo)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>+</mo>
+<mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i12)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term2</span><span class="code_operator">:</span> <span class="code_function">part</span><span class="code_operator">(</span><span class="code_variable">%o8</span><span class="code_endofline">,</span> <span class="code_number">2</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*%o12の第2項目の抽出*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term2)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>-</mo><mrow><mo>(</mo><mfrac><mi>%i</mi>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>-</mo><mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i13)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term2_bunshi</span><span class="code_operator">:</span> <span class="code_function">expand</span><span class="code_operator">(</span><span class="code_function">ratnumer</span><span class="code_operator">(</span><span class="code_variable">term2</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%i</span><span class="code_operator">)</span><span class="code_endofline">;</span>  <span class="code_comment">/*分子にiを掛ける*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term2_bunshi)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>1</mn>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i14)	
+  </span></td>
+  <td><span class="input">
+<span class="code_variable">term2_bunbo</span><span class="code_operator">:</span> <span class="code_function">factor</span><span class="code_operator">(</span><span class="code_function">expand</span><span class="code_operator">(</span><span class="code_function">denom</span><span class="code_operator">(</span><span class="code_variable">term2</span><span class="code_operator">)</span><span class="code_operator">·</span><span class="code_variable">%i</span><span class="code_operator">)</span><span class="code_operator">)</span><span class="code_endofline">;</span> <span class="code_comment">/*分母にiを掛ける*/</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(term2_bunbo)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+(%i15)	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*%o8を再構築して，表示する．*/</span><span class="code_endofline"><br>
+</span><span class="code_variable">term1_bunshi</span><span class="code_operator">/</span><span class="code_variable">term1_bunbo</span> <span class="code_operator">+</span> <span class="code_variable">term2_bunshi</span><span class="code_operator">/</span><span class="code_variable">term2_bunbo</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+<div class="equation">
+  <span class="eqlabel">(%o15)</span>
+  <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mn>1</mn>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>+</mo>
+<mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+<mo>+</mo>
+<mfrac><mn>1</mn>
+<mrow><msup><mn>2</mn>
+<mfrac bevelled="true"><mn>3</mn>
+<mn>2</mn>
+</mfrac>
+</msup>
+<mo>&#8290;</mo>
+<msqrt><mi>π</mi>
+</msqrt>
+<mo>&#8290;</mo>
+<mrow><mo>(</mo><mrow><mi>%i</mi>
+<mo>&#8290;</mo>
+<mi>τ</mi>
+<mo>-</mo><mi>%i</mi>
+<mo>+</mo>
+<mn>1</mn>
+</mrow>
+<mo>)</mo></mrow>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+
+<!-- Code cell -->
+
+
+<table><tr><td>
+  <span class="prompt">
+ -->	
+  </span></td>
+  <td><span class="input">
+<span class="code_comment">/*やっぱり，出典のテキスト(2024年4月5日 第2版新装第5刷発行)の</span><span class="code_comment"><br>
+</span><span class="code_comment">模範解答は，間違っていた．</span><span class="code_comment"><br>
+</span><span class="code_comment">出典のテキストp128の下から1行目の左側の等式(最終結果の直前の式)</span><span class="code_comment"><br>
+</span><span class="code_comment">の第2項目の分母は，</span><span class="code_comment"><br>
+</span><span class="code_comment">     1 + i (1 - τ)</span><span class="code_comment"><br>
+</span><span class="code_comment">となっているが，それは誤りで，正しくは，</span><span class="code_comment"><br>
+</span><span class="code_comment">     1 + i ( i + τ)</span><span class="code_comment"><br>
+</span><span class="code_comment">である．*/</span><span class="code_endofline">;</span>  </span></td>
+</tr></table>
+
+
+ <hr>
+ <p><small> Created with <a href="https://wxMaxima-developers.github.io/wxmaxima/">wxMaxima</a>.</small></p>
+ <small> The source of this Maxima session can be downloaded <a href="Q14_4(2)_htmlimg/Q14_4(2).wxmx">here</a>.</small>
+ </body>
+</html>
